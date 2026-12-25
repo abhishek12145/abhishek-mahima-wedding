@@ -10,8 +10,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55;--gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32;}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:background: linear-gradient(145deg, #681321, #9b2635 55%, #6f1422);;color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari",sans-serif;line-height:1.65}
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.navlinks {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.navlinks button {
+  border: 1px solid #e6c987;
+  background: transparent;
+  color: #fff4df;
+  padding: 9px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.navlinks button.active {
+  background: #c69a4b;
+  color: #4a1019;
+}
+:root:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55 --gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background: linear-gradient(145deg, #681321, #9b2635 55%, #6f1422);color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari",sans-serif;line-height:1.65}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b18a52 0.55px,transparent .55px);background-size:17px 17px;z-index:-1}
 .deva{font-family:"Noto Sans Devanagari",sans-serif}.serif{font-family:"Cormorant Garamond",serif}
 .topbar{position:sticky;top:0;z-index:10;background:rgba(247,241,231,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px max(18px,calc((100% - 1080px)/2));gap:12px}
@@ -35,13 +63,18 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
 <body>
 <header class="topbar">
   <div class="brand">A <span style="color:var(--gold)">&</span> M</div>
-  <nav class="navlinks"><a href="#celebrations" data-i18n="navEvents">Celebrations</a><a href="#gallery" data-i18n="navGallery">Gallery</a><a href="#rsvp">RSVP</a></nav>
+  <nav class="navlinks">
+  <button class="active" data-tab="home">Welcome</button>
+  <button data-tab="celebrations">Events</button>
+  <button data-tab="gallery">Gallery</button>
+  <button data-tab="rsvp">RSVP</button>
+</nav>
   <div class="languages" aria-label="Choose language">
     <button class="active" data-lang="en">EN</button><button data-lang="ne">नेपाली</button><button data-lang="hi">हिन्दी</button>
   </div>
 </header>
 <main>
-<section class="hero" id="home">
+<section class="hero tab-panel active" id="home">
   <div class="frame">
     <div class="om">॥ श्री गणेशाय नमः ॥</div>
     <div class="eyebrow" data-i18n="together">Together with our families</div>
@@ -55,36 +88,62 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
   </div>
 </section>
 
-<section class="section" id="countdown">
-  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><h2 data-i18n="countTitle">Until we say “I do”</h2><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
-  <div class="countdown" aria-live="polite">
-    <div class="countbox"><strong id="days">--</strong><span data-i18n="days">Days</span></div>
-    <div class="countbox"><strong id="hours">--</strong><span data-i18n="hours">Hours</span></div>
-    <div class="countbox"><strong id="minutes">--</strong><span data-i18n="minutes">Minutes</span></div>
-    <div class="countbox"><strong id="seconds">--</strong><span data-i18n="seconds">Seconds</span></div>
-  </div>
-</section>
 
-<section class="section" id="celebrations">
+<section class="section tab-panel" id="celebrations">
   <div class="section-head"><div class="eyebrow" data-i18n="eventsEyebrow">SAVE THE DATES</div><h2 data-i18n="eventsTitle">Our Celebrations</h2><p data-i18n="eventsSub">Two special days, one beautiful beginning.</p></div>
   <div class="cards">
     <article class="event">
       <div class="symbol">❧</div><div class="eyebrow" data-i18n="weddingLabel">THE WEDDING</div><h3 data-i18n="weddingTitle">Wedding Ceremony</h3>
       <div class="date">Monday · 18 January 2027</div><div class="bs">सोमबार · ४ माघ २०८३</div>
-      <p class="venue">Chandragiri Hills Resort</p><p data-i18n="nepal">Kathmandu, Nepal</p><p data-i18n="timeTBA">Ceremony time to be announced</p>
+      <p class="venue">Chandragiri Hills Resort</p>
+
+<p>Kathmandu, Nepal</p>
+
+<p><strong>Janti departure:</strong> 8:00 AM</p>
+
+<p><strong>Janti starting point:</strong></p>
+
+<p>27°44'47.7"N 85°19'42.0"E</p>
+
+<p><strong>Marriage ceremony:</strong> 10:00 AM</p>
+
+<p><strong>Parking:</strong> Chandragiri Hills Cable Car Bottom Station</p>
+
+<p>
+  Guests will park at the bottom station and enjoy
+  the cable car ride up to Chandragiri Hills Resort.
+</p>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=27.746583,85.328333"
+target="_blank">
+Janti starting point
+</a>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Cable+Car+Bottom+Station+Kathmandu"
+target="_blank">
+Parking and cable car
+</a>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal"
+target="_blank">
+Resort location
+</a><p data-i18n="nepal">Kathmandu, Nepal</p><p data-i18n="timeTBA">Ceremony time to be announced</p>
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal" data-i18n="directions">Get directions</a>
     </article>
     <article class="event">
       <div class="symbol">❧</div><div class="eyebrow" data-i18n="receptionLabel">THE RECEPTION</div><h3 data-i18n="receptionTitle">Wedding Reception</h3>
       <div class="date">Wednesday · 20 January 2027</div><div class="bs">बुधबार · ६ माघ २०८३</div>
-      <p class="venue">Taaj Reception Banquet and Event Venue</p><p>Baluwatar, Kathmandu</p><p data-i18n="timeTBA">Ceremony time to be announced</p>
+      <p class="venue">Taaj Reception Banquet and Event Venue</p><p>Baluwatar, Kathmandu</p><p><strong>From 5:00 PM onwards</strong></p>
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Taaj+Reception+Banquet+and+Event+Venue+Baluwatar+Kathmandu" data-i18n="directions">Get directions</a>
     </article>
   </div>
   <p class="lang-note" data-i18n="eventNote">Mehendi details will be added soon.</p>
 </section>
 
-<section class="section" id="gallery">
+<section class="section tab-panel" id="gallery">
   <div class="section-head"><div class="eyebrow" data-i18n="galleryEyebrow">A FEW MEMORIES</div><h2 data-i18n="galleryTitle">Our Gallery</h2><p data-i18n="gallerySub">A little glimpse of our story.</p></div>
   <div class="gallery">
     <label class="photo"><input type="file" accept="image/*" onchange="previewPhoto(this,0)"><span data-i18n="addPhoto">＋ Add your photo</span></label>
@@ -94,7 +153,7 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
   <p class="lang-note" data-i18n="galleryHint">Choose photos here to preview them. To publish them, add the image files to the website folder and update the gallery.</p>
 </section>
 
-<section class="section" id="rsvp">
+<section class="section tab-panel" id="rsvp">
   <div class="section-head"><div class="eyebrow" data-i18n="rsvpEyebrow">KINDLY REPLY</div><h2 data-i18n="rsvpTitle">Will you join us?</h2><p data-i18n="rsvpSub">Your presence will make our celebration even more special.</p></div>
   <div class="rsvp">
     <p data-i18n="rsvpText">Please let us know if you can celebrate with us.</p>
@@ -118,8 +177,32 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
     <div class="footer-names">Abhishek & Mahima</div>
   </div>
 </section>
+<section class="section" id="countdown">
+  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><h2 data-i18n="countTitle">Until we say “I do”</h2><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
+  <div class="countdown" aria-live="polite">
+    <div class="countbox"><strong id="days">--</strong><span data-i18n="days">Days</span></div>
+    <div class="countbox"><strong id="hours">--</strong><span data-i18n="hours">Hours</span></div>
+    <div class="countbox"><strong id="minutes">--</strong><span data-i18n="minutes">Minutes</span></div>
+    <div class="countbox"><strong id="seconds">--</strong><span data-i18n="seconds">Seconds</span></div>
+  </div>
+</section>
 <footer>Made with love · <span class="serif">Abhishek & Mahima</span></footer>
 </main>
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.tab;
+
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === target);
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
 <script>
 const translations={
 en:{navEvents:"Celebrations",navGallery:"Gallery",together:"Together with our families",invite:"Request the pleasure of your company",weddingDate:"Monday, 18 January 2027",blessing:"With love, joy and the blessings of our families",openInvite:"Explore invitation",countLabel:"THE COUNTDOWN",countTitle:"Until we say “I do”",countSub:"We cannot wait to celebrate with you.",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",eventsEyebrow:"SAVE THE DATES",eventsTitle:"Our Celebrations",eventsSub:"Two special days, one beautiful beginning.",weddingLabel:"THE WEDDING",weddingTitle:"Wedding Ceremony",receptionLabel:"THE RECEPTION",receptionTitle:"Wedding Reception",nepal:"Kathmandu, Nepal",timeTBA:"Time to be announced",directions:"Get directions",eventNote:"Mehendi details will be added soon.",galleryEyebrow:"A FEW MEMORIES",galleryTitle:"Our Gallery",gallerySub:"A little glimpse of our story.",addPhoto:"＋ Add your photo",galleryHint:"Choose photos to preview them. To publish, add image files to the website folder.",rsvpEyebrow:"KINDLY REPLY",rsvpTitle:"Will you join us?",rsvpSub:"Your presence will make our celebration even more special.",rsvpText:"Please let us know if you can celebrate with us.",nameLabel:"Your name",attendanceLabel:"Will you be attending?",eventChoiceLabel:"Which event?",guestCountLabel:"Number of guests (including you)",rsvpButton:"Prepare RSVP message",rsvpHint:"This prepares a message you can send to the hosts. A connected RSVP form can be added later.",closing:"Your presence is our greatest gift",closingSub:"With warm regards,"},
