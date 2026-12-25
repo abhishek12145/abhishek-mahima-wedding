@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f1e7">
+<meta name="theme-color" content="#7b1726">
 <title>Abhishek & Mahima | Wedding Invitation</title>
 <meta name="description" content="A wedding invitation for Abhishek Shah and Mahima Joshi. 18 January 2027, Chandragiri Hills Resort.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,13 +38,17 @@
   background: #c69a4b;
   color: #4a1019;
 }
-:root:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55 --gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32}
+:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55; --gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32 --line: #e6d8c5;
+--shadow: 0 12px 35px rgba(40, 15, 15, 0.12);}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background: linear-gradient(145deg, #681321, #9b2635 55%, #6f1422);color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari",sans-serif;line-height:1.65}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b18a52 0.55px,transparent .55px);background-size:17px 17px;z-index:-1}
 .deva{font-family:"Noto Sans Devanagari",sans-serif}.serif{font-family:"Cormorant Garamond",serif}
 .topbar{position:sticky;top:0;z-index:10;background:rgba(247,241,231,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px max(18px,calc((100% - 1080px)/2));gap:12px}
 .brand{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--maroon);white-space:nowrap}.languages{display:flex;gap:5px}.languages button,.navlinks a{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 10px;border-radius:99px;font:500 12px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}.languages button.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
-.navlinks{display:none;gap:7px}.navlinks a{border:0}
+.navlinks {  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
 main{max-width:1080px;margin:auto;padding:22px 18px 70px}.hero{min-height:680px;display:grid;place-items:center;text-align:center;position:relative;padding:55px 22px 45px;overflow:hidden}
 .frame{width:min(100%,760px);padding:48px 24px 42px;border:1px solid var(--gold);outline:1px solid var(--gold2);outline-offset:-9px;background:linear-gradient(145deg,rgba(255,250,241,.92),rgba(247,241,231,.88));box-shadow:var(--shadow);position:relative}
 .frame:before,.frame:after{content:"❧";position:absolute;color:var(--gold);font-size:52px;opacity:.7}.frame:before{top:14px;left:24px;transform:rotate(-35deg)}.frame:after{bottom:14px;right:24px;transform:rotate(145deg)}
@@ -83,14 +87,16 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
     <div class="motif">✦ ❧ ✦</div>
     <div class="hero-date"><span data-i18n="weddingDate">Monday, 18 January 2027</span><br><span class="deva">सोमबार, ४ माघ २०८३</span></div>
     <p class="sub" data-i18n="blessing">With love, joy and the blessings of our families</p>
-    <a class="btn" href="#celebrations" data-i18n="openInvite">Explore invitation</a>
+    <a class="btn" href="#" onclick="document.querySelector('[data-tab=celebrations]').click(); return false;">
+  Explore invitation
+</a>
     <p id="guestGreeting" style="color:var(--maroon);font-size:13px;margin-top:18px"></p>
   </div>
 </section>
 
 
 <section class="section tab-panel" id="celebrations">
-  <div class="section-head"><div class="eyebrow" data-i18n="eventsEyebrow">SAVE THE DATES</div><h2 data-i18n="eventsTitle">Our Celebrations</h2><p data-i18n="eventsSub">Two special days, one beautiful beginning.</p></div>
+  <div class="section-head"><div class="eyebrow" data-i18n="eventsEyebrow">SAVE THE DATES</div></p></div>
   <div class="cards">
     <article class="event">
       <div class="symbol">❧</div><div class="eyebrow" data-i18n="weddingLabel">THE WEDDING</div><h3 data-i18n="weddingTitle">Wedding Ceremony</h3>
@@ -130,7 +136,7 @@ Parking and cable car
 href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal"
 target="_blank">
 Resort location
-</a><p data-i18n="nepal">Kathmandu, Nepal</p><p data-i18n="timeTBA">Ceremony time to be announced</p>
+</a>
       <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal" data-i18n="directions">Get directions</a>
     </article>
     <article class="event">
@@ -188,6 +194,7 @@ Resort location
 </section>
 <footer>Made with love · <span class="serif">Abhishek & Mahima</span></footer>
 </main>
+<script>
 document.querySelectorAll("[data-tab]").forEach(button => {
   button.addEventListener("click", () => {
     const target = button.dataset.tab;
@@ -203,7 +210,7 @@ document.querySelectorAll("[data-tab]").forEach(button => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
-<script>
+
 const translations={
 en:{navEvents:"Celebrations",navGallery:"Gallery",together:"Together with our families",invite:"Request the pleasure of your company",weddingDate:"Monday, 18 January 2027",blessing:"With love, joy and the blessings of our families",openInvite:"Explore invitation",countLabel:"THE COUNTDOWN",countTitle:"Until we say “I do”",countSub:"We cannot wait to celebrate with you.",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",eventsEyebrow:"SAVE THE DATES",eventsTitle:"Our Celebrations",eventsSub:"Two special days, one beautiful beginning.",weddingLabel:"THE WEDDING",weddingTitle:"Wedding Ceremony",receptionLabel:"THE RECEPTION",receptionTitle:"Wedding Reception",nepal:"Kathmandu, Nepal",timeTBA:"Time to be announced",directions:"Get directions",eventNote:"Mehendi details will be added soon.",galleryEyebrow:"A FEW MEMORIES",galleryTitle:"Our Gallery",gallerySub:"A little glimpse of our story.",addPhoto:"＋ Add your photo",galleryHint:"Choose photos to preview them. To publish, add image files to the website folder.",rsvpEyebrow:"KINDLY REPLY",rsvpTitle:"Will you join us?",rsvpSub:"Your presence will make our celebration even more special.",rsvpText:"Please let us know if you can celebrate with us.",nameLabel:"Your name",attendanceLabel:"Will you be attending?",eventChoiceLabel:"Which event?",guestCountLabel:"Number of guests (including you)",rsvpButton:"Prepare RSVP message",rsvpHint:"This prepares a message you can send to the hosts. A connected RSVP form can be added later.",closing:"Your presence is our greatest gift",closingSub:"With warm regards,"},
 ne:{navEvents:"समारोहहरू",navGallery:"तस्बिरहरू",together:"हाम्रा परिवारहरूको साथमा",invite:"यहाँको गरिमामय उपस्थितिका लागि हार्दिक निमन्त्रणा",weddingDate:"सोमबार, १८ जनवरी २०२७",blessing:"माया, खुशी र परिवारको आशीर्वादसहित",openInvite:"निमन्त्रणा हेर्नुहोस्",countLabel:"उल्टो गन्ती",countTitle:"शुभ विवाहको प्रतीक्षा",countSub:"यहाँहरूसँग खुशी बाँड्न आतुर छौँ।",days:"दिन",hours:"घण्टा",minutes:"मिनेट",seconds:"सेकेन्ड",eventsEyebrow:"मिति सुरक्षित राख्नुहोस्",eventsTitle:"हाम्रा समारोहहरू",eventsSub:"दुई विशेष दिन, एउटा सुन्दर सुरुवात।",weddingLabel:"विवाह समारोह",weddingTitle:"शुभ विवाह",receptionLabel:"रिसेप्सन",receptionTitle:"विवाह समारोहको स्वागत",nepal:"काठमाडौं, नेपाल",timeTBA:"समय पछि जानकारी गराइनेछ",directions:"बाटो हेर्नुहोस्",eventNote:"मेहन्दीको विवरण चाँडै थपिनेछ।",galleryEyebrow:"केही सम्झनाहरू",galleryTitle:"तस्बिर संग्रह",gallerySub:"हाम्रो यात्राको सानो झलक।",addPhoto:"＋ तस्बिर थप्नुहोस्",galleryHint:"तस्बिर हेर्न चयन गर्नुहोस्। प्रकाशित गर्न वेबसाइट फोल्डरमा तस्बिर राख्नुपर्छ।",rsvpEyebrow:"कृपया जानकारी दिनुहोला",rsvpTitle:"यहाँ उपस्थित हुनुहुनेछ?",rsvpSub:"यहाँको उपस्थितिले हाम्रो खुशी अझ विशेष हुनेछ।",rsvpText:"समारोहमा उपस्थित हुन सक्नुहुन्छ कि जानकारी दिनुहोला।",nameLabel:"तपाईंको नाम",attendanceLabel:"उपस्थित हुनुहुन्छ?",eventChoiceLabel:"कुन समारोहमा?",guestCountLabel:"जम्मा पाहुना संख्या",rsvpButton:"जवाफको सन्देश तयार गर्नुहोस्",rsvpHint:"यसले आयोजकलाई पठाउने सन्देश तयार गर्छ। पछि अनलाइन RSVP फारम पनि जोड्न सकिन्छ।",closing:"यहाँको उपस्थिति नै हाम्रो लागि सबैभन्दा ठूलो उपहार हो",closingSub:"सादर,"},
