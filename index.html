@@ -38,7 +38,7 @@
   background: #c69a4b;
   color: #4a1019;
 }
-:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55; --gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32 --line: #e6d8c5;
+:root {--paper: #7b1726;--paper2: #fff8ed;--ink: #3c2020;--muted: #785b55; --gold: #c69a4b;--gold2: #e6c987;--maroon: #8d1f32; --line: #e6d8c5;
 --shadow: 0 12px 35px rgba(40, 15, 15, 0.12);}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background: linear-gradient(145deg, #681321, #9b2635 55%, #6f1422);color:var(--ink);font-family:"DM Sans","Noto Sans Devanagari",sans-serif;line-height:1.65}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b18a52 0.55px,transparent .55px);background-size:17px 17px;z-index:-1}
@@ -62,16 +62,35 @@ main{max-width:1080px;margin:auto;padding:22px 18px 70px}.hero{min-height:680px;
 footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12px}.footer-names{font:italic 31px "Cormorant Garamond",serif;color:var(--maroon)}
 @media(min-width:760px){.navlinks{display:flex}.hero{min-height:740px}.section{padding-top:85px}}
 @media(max-width:620px){.cards{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:150px}.frame{padding:43px 15px}.topbar{padding:9px 12px}.brand{font-size:18px}.languages button{padding:6px 8px}.hero{min-height:610px}}
+/* Navigation and readability fixes */
+.tab-panel:not(.active){display:none!important}
+.topbar{flex-wrap:wrap}
+.navlinks button{border-color:var(--maroon);color:var(--maroon);font:600 13px "DM Sans","Noto Sans Devanagari",sans-serif}
+.navlinks button.active{background:var(--maroon);border-color:var(--maroon);color:#fff}
+@media(max-width:620px){.navlinks{order:3;width:100%;justify-content:center;flex-wrap:nowrap;gap:5px}.navlinks button{flex:1;padding:8px 4px;font-size:12px}}
+.section>.section-head h2,.section>.section-head p,.section>.section-head .eyebrow,#rsvp>p,#celebrations>.lang-note,#gallery>.lang-note,footer,footer span{color:#fff4df}
+#rsvp>p{text-align:center}
+.event .btn{margin:7px 3px 0}
+html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
+.cards{align-items:start}
+.plan{list-style:none;margin:20px 0 0;padding:0;text-align:left;position:relative;z-index:1}
+.plan li{border-left:2px solid var(--gold);padding:0 0 22px 16px;margin-left:6px}
+.plan li:last-child{padding-bottom:0}
+.plan .when{display:block;font:600 22px "Cormorant Garamond","Noto Sans Devanagari",serif;color:var(--maroon)}
+.plan strong{display:block;font-size:14px}
+.place{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;padding:11px 13px;border:1px solid var(--gold);border-radius:8px;color:var(--maroon);text-decoration:none;font-size:13px}
+.place small{white-space:nowrap;text-decoration:underline}
+.place:hover,.place:focus-visible{background:#f7ead0}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">A <span style="color:var(--gold)">&</span> M</div>
   <nav class="navlinks">
-  <button class="active" data-tab="home">Welcome</button>
-  <button data-tab="celebrations">Events</button>
-  <button data-tab="gallery">Gallery</button>
-  <button data-tab="rsvp">RSVP</button>
+  <button class="active" data-tab="home" data-i18n="navHome">Welcome</button>
+  <button data-tab="celebrations" data-i18n="navEvents">Events</button>
+  <button data-tab="guide">Guest guide</button>
+  <button data-tab="rsvp" data-i18n="navRsvp">RSVP</button>
 </nav>
   <div class="languages" aria-label="Choose language">
     <button class="active" data-lang="en">EN</button><button data-lang="ne">नेपाली</button><button data-lang="hi">हिन्दी</button>
@@ -87,7 +106,7 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
     <div class="motif">✦ ❧ ✦</div>
     <div class="hero-date"><span data-i18n="weddingDate">Monday, 18 January 2027</span><br><span class="deva">सोमबार, ४ माघ २०८३</span></div>
     <p class="sub" data-i18n="blessing">With love, joy and the blessings of our families</p>
-    <a class="btn" href="#" onclick="document.querySelector('[data-tab=celebrations]').click(); return false;">
+    <a class="btn" href="#" onclick="document.querySelector('[data-tab=celebrations]').click(); return false;" data-i18n="openInvite">
   Explore invitation
 </a>
     <p id="guestGreeting" style="color:var(--maroon);font-size:13px;margin-top:18px"></p>
@@ -96,72 +115,42 @@ footer{text-align:center;padding:45px 10px 20px;color:var(--muted);font-size:12p
 
 
 <section class="section tab-panel" id="celebrations">
-  <div class="section-head"><div class="eyebrow" data-i18n="eventsEyebrow">SAVE THE DATES</div></p></div>
+  <div class="section-head"><h2 data-i18n="eventsTitle">Our Celebrations</h2><p data-i18n="eventsSub">Two special days, one beautiful beginning.</p></div>
   <div class="cards">
     <article class="event">
-      <div class="symbol">❧</div><div class="eyebrow" data-i18n="weddingLabel">THE WEDDING</div><h3 data-i18n="weddingTitle">Wedding Ceremony</h3>
+      <h3 data-i18n="weddingTitle">Wedding Ceremony</h3>
       <div class="date">Monday · 18 January 2027</div><div class="bs">सोमबार · ४ माघ २०८३</div>
-      <p class="venue">Chandragiri Hills Resort</p>
-
-<p>Kathmandu, Nepal</p>
-
-<p><strong>Janti departure:</strong> 8:00 AM</p>
-
-<p><strong>Janti starting point:</strong></p>
-
-<p>27°44'47.7"N 85°19'42.0"E</p>
-
-<p><strong>Marriage ceremony:</strong> 10:00 AM</p>
-
-<p><strong>Parking:</strong> Chandragiri Hills Cable Car Bottom Station</p>
-
-<p>
-  Guests will park at the bottom station and enjoy
-  the cable car ride up to Chandragiri Hills Resort.
-</p>
-
-<a class="btn"
-href="https://www.google.com/maps/search/?api=1&query=27.746583,85.328333"
-target="_blank">
-Janti starting point
-</a>
-
-<a class="btn"
-href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Cable+Car+Bottom+Station+Kathmandu"
-target="_blank">
-Parking and cable car
-</a>
-
-<a class="btn"
-href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal"
-target="_blank">
-Resort location
-</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal" data-i18n="directions">Get directions</a>
+      <ol class="plan">
+<li><span class="when">8:00 AM</span><strong>Janti departure</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=27.746583,85.328333" target="_blank" rel="noopener"><span>Personal home</span><small>Open map</small></a></li>
+<li><strong>Parking and cable car</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Cable+Car+Bottom+Station+Kathmandu" target="_blank" rel="noopener"><span>Chandragiri Hills Cable Car Bottom Station</span><small>Open map</small></a><p>Guests will park at the bottom station and enjoy the cable car ride up to Chandragiri Hills Resort.</p></li>
+<li><span class="when">10:00 AM</span><strong>Marriage ceremony</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Hills+Resort+Nepal" target="_blank" rel="noopener"><span>Chandragiri Hills Resort</span><small>Open map</small></a></li>
+      </ol>
     </article>
     <article class="event">
-      <div class="symbol">❧</div><div class="eyebrow" data-i18n="receptionLabel">THE RECEPTION</div><h3 data-i18n="receptionTitle">Wedding Reception</h3>
+      <h3 data-i18n="receptionTitle">Wedding Reception</h3>
       <div class="date">Wednesday · 20 January 2027</div><div class="bs">बुधबार · ६ माघ २०८३</div>
-      <p class="venue">Taaj Reception Banquet and Event Venue</p><p>Baluwatar, Kathmandu</p><p><strong>From 5:00 PM onwards</strong></p>
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Taaj+Reception+Banquet+and+Event+Venue+Baluwatar+Kathmandu" data-i18n="directions">Get directions</a>
+      <ol class="plan">
+<li><span class="when">From 5:00 PM onwards</span><strong>Reception</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taaj+Reception+Banquet+and+Event+Venue+Baluwatar+Kathmandu" target="_blank" rel="noopener"><span>Taaj Reception Banquet and Event Venue</span><small>Open map</small></a><p>Baluwatar, Kathmandu</p></li>
+      </ol>
     </article>
   </div>
-  <p class="lang-note" data-i18n="eventNote">Mehendi details will be added soon.</p>
 </section>
 
-<section class="section tab-panel" id="gallery">
-  <div class="section-head"><div class="eyebrow" data-i18n="galleryEyebrow">A FEW MEMORIES</div><h2 data-i18n="galleryTitle">Our Gallery</h2><p data-i18n="gallerySub">A little glimpse of our story.</p></div>
-  <div class="gallery">
-    <label class="photo"><input type="file" accept="image/*" onchange="previewPhoto(this,0)"><span data-i18n="addPhoto">＋ Add your photo</span></label>
-    <label class="photo"><input type="file" accept="image/*" onchange="previewPhoto(this,1)"><span data-i18n="addPhoto">＋ Add your photo</span></label>
-    <label class="photo"><input type="file" accept="image/*" onchange="previewPhoto(this,2)"><span data-i18n="addPhoto">＋ Add your photo</span></label>
+<section class="section tab-panel" id="guide">
+  <div class="section-head"><h2>Guest guide</h2><p>A few things to help you plan your day.</p></div>
+  <div class="cards">
+    <article class="event"><h3>Getting there</h3><p>Park at the Chandragiri Cable Car Bottom Station and take the cable car up to the resort.</p></article>
+    <article class="event"><h3>What to wear</h3><p>January is cold on the hill. Bring a warm layer and comfortable shoes.</p></article>
+    <article class="event"><h3>Timing</h3><p>The janti leaves at 8:00 AM and the marriage ceremony is at 10:00 AM.</p></article>
+    <article class="event"><h3>Reception</h3><p>Join us in Baluwatar on 20 January from 5:00 PM.</p></article>
   </div>
-  <p class="lang-note" data-i18n="galleryHint">Choose photos here to preview them. To publish them, add the image files to the website folder and update the gallery.</p>
 </section>
 
 <section class="section tab-panel" id="rsvp">
-  <div class="section-head"><div class="eyebrow" data-i18n="rsvpEyebrow">KINDLY REPLY</div><h2 data-i18n="rsvpTitle">Will you join us?</h2><p data-i18n="rsvpSub">Your presence will make our celebration even more special.</p></div>
-  <div class="rsvp">
+ <p data-i18n="rsvpSub">
+  Your presence will make our celebration even more special.
+</p>
+<div class="rsvp">
     <p data-i18n="rsvpText">Please let us know if you can celebrate with us.</p>
     <form class="rsvp-form" id="rsvpForm">
       <div><label for="guestName" data-i18n="nameLabel">Your name</label><input id="guestName" required placeholder="Full name"></div>
@@ -184,7 +173,7 @@ Resort location
   </div>
 </section>
 <section class="section" id="countdown">
-  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><h2 data-i18n="countTitle">Until we say “I do”</h2><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
+  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
   <div class="countdown" aria-live="polite">
     <div class="countbox"><strong id="days">--</strong><span data-i18n="days">Days</span></div>
     <div class="countbox"><strong id="hours">--</strong><span data-i18n="hours">Hours</span></div>
@@ -212,18 +201,62 @@ document.querySelectorAll("[data-tab]").forEach(button => {
 });
 
 const translations={
-en:{navEvents:"Celebrations",navGallery:"Gallery",together:"Together with our families",invite:"Request the pleasure of your company",weddingDate:"Monday, 18 January 2027",blessing:"With love, joy and the blessings of our families",openInvite:"Explore invitation",countLabel:"THE COUNTDOWN",countTitle:"Until we say “I do”",countSub:"We cannot wait to celebrate with you.",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",eventsEyebrow:"SAVE THE DATES",eventsTitle:"Our Celebrations",eventsSub:"Two special days, one beautiful beginning.",weddingLabel:"THE WEDDING",weddingTitle:"Wedding Ceremony",receptionLabel:"THE RECEPTION",receptionTitle:"Wedding Reception",nepal:"Kathmandu, Nepal",timeTBA:"Time to be announced",directions:"Get directions",eventNote:"Mehendi details will be added soon.",galleryEyebrow:"A FEW MEMORIES",galleryTitle:"Our Gallery",gallerySub:"A little glimpse of our story.",addPhoto:"＋ Add your photo",galleryHint:"Choose photos to preview them. To publish, add image files to the website folder.",rsvpEyebrow:"KINDLY REPLY",rsvpTitle:"Will you join us?",rsvpSub:"Your presence will make our celebration even more special.",rsvpText:"Please let us know if you can celebrate with us.",nameLabel:"Your name",attendanceLabel:"Will you be attending?",eventChoiceLabel:"Which event?",guestCountLabel:"Number of guests (including you)",rsvpButton:"Prepare RSVP message",rsvpHint:"This prepares a message you can send to the hosts. A connected RSVP form can be added later.",closing:"Your presence is our greatest gift",closingSub:"With warm regards,"},
-ne:{navEvents:"समारोहहरू",navGallery:"तस्बिरहरू",together:"हाम्रा परिवारहरूको साथमा",invite:"यहाँको गरिमामय उपस्थितिका लागि हार्दिक निमन्त्रणा",weddingDate:"सोमबार, १८ जनवरी २०२७",blessing:"माया, खुशी र परिवारको आशीर्वादसहित",openInvite:"निमन्त्रणा हेर्नुहोस्",countLabel:"उल्टो गन्ती",countTitle:"शुभ विवाहको प्रतीक्षा",countSub:"यहाँहरूसँग खुशी बाँड्न आतुर छौँ।",days:"दिन",hours:"घण्टा",minutes:"मिनेट",seconds:"सेकेन्ड",eventsEyebrow:"मिति सुरक्षित राख्नुहोस्",eventsTitle:"हाम्रा समारोहहरू",eventsSub:"दुई विशेष दिन, एउटा सुन्दर सुरुवात।",weddingLabel:"विवाह समारोह",weddingTitle:"शुभ विवाह",receptionLabel:"रिसेप्सन",receptionTitle:"विवाह समारोहको स्वागत",nepal:"काठमाडौं, नेपाल",timeTBA:"समय पछि जानकारी गराइनेछ",directions:"बाटो हेर्नुहोस्",eventNote:"मेहन्दीको विवरण चाँडै थपिनेछ।",galleryEyebrow:"केही सम्झनाहरू",galleryTitle:"तस्बिर संग्रह",gallerySub:"हाम्रो यात्राको सानो झलक।",addPhoto:"＋ तस्बिर थप्नुहोस्",galleryHint:"तस्बिर हेर्न चयन गर्नुहोस्। प्रकाशित गर्न वेबसाइट फोल्डरमा तस्बिर राख्नुपर्छ।",rsvpEyebrow:"कृपया जानकारी दिनुहोला",rsvpTitle:"यहाँ उपस्थित हुनुहुनेछ?",rsvpSub:"यहाँको उपस्थितिले हाम्रो खुशी अझ विशेष हुनेछ।",rsvpText:"समारोहमा उपस्थित हुन सक्नुहुन्छ कि जानकारी दिनुहोला।",nameLabel:"तपाईंको नाम",attendanceLabel:"उपस्थित हुनुहुन्छ?",eventChoiceLabel:"कुन समारोहमा?",guestCountLabel:"जम्मा पाहुना संख्या",rsvpButton:"जवाफको सन्देश तयार गर्नुहोस्",rsvpHint:"यसले आयोजकलाई पठाउने सन्देश तयार गर्छ। पछि अनलाइन RSVP फारम पनि जोड्न सकिन्छ।",closing:"यहाँको उपस्थिति नै हाम्रो लागि सबैभन्दा ठूलो उपहार हो",closingSub:"सादर,"},
-hi:{navEvents:"समारोह",navGallery:"तस्वीरें",together:"अपने परिवारों के साथ",invite:"आपकी गरिमामयी उपस्थिति सादर आमंत्रित है",weddingDate:"सोमवार, १८ जनवरी २०२७",blessing:"प्रेम, आनंद और परिवार के आशीर्वाद के साथ",openInvite:"निमंत्रण देखें",countLabel:"उलटी गिनती",countTitle:"शुभ विवाह की प्रतीक्षा",countSub:"आपके साथ यह खुशी मनाने के लिए उत्सुक हैं।",days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",eventsEyebrow:"तिथि सुरक्षित रखें",eventsTitle:"हमारे समारोह",eventsSub:"दो खास दिन, एक सुंदर शुरुआत।",weddingLabel:"विवाह",weddingTitle:"विवाह समारोह",receptionLabel:"रिसेप्शन",receptionTitle:"विवाह स्वागत समारोह",nepal:"काठमांडू, नेपाल",timeTBA:"समय की जानकारी शीघ्र दी जाएगी",directions:"रास्ता देखें",eventNote:"मेहंदी का विवरण शीघ्र जोड़ा जाएगा।",galleryEyebrow:"कुछ यादें",galleryTitle:"हमारी तस्वीरें",gallerySub:"हमारी कहानी की एक छोटी सी झलक।",addPhoto:"＋ तस्वीर जोड़ें",galleryHint:"तस्वीर देखने के लिए चुनें। प्रकाशित करने के लिए तस्वीरें वेबसाइट फ़ोल्डर में जोड़ें।",rsvpEyebrow:"कृपया जवाब दें",rsvpTitle:"क्या आप हमारे साथ शामिल होंगे?",rsvpSub:"आपकी उपस्थिति हमारी खुशी को और खास बनाएगी।",rsvpText:"कृपया बताएं कि आप समारोह में शामिल हो पाएंगे या नहीं।",nameLabel:"आपका नाम",attendanceLabel:"क्या आप शामिल होंगे?",eventChoiceLabel:"कौन सा समारोह?",guestCountLabel:"मेहमानों की संख्या",rsvpButton:"जवाब का संदेश तैयार करें",rsvpHint:"इससे मेज़बानों को भेजने के लिए संदेश तैयार होगा। बाद में ऑनलाइन RSVP फ़ॉर्म जोड़ा जा सकता है।",closing:"आपकी उपस्थिति ही हमारा सबसे बड़ा उपहार है",closingSub:"सादर,"}
+en:{navHome:"Welcome",navRsvp:"RSVP",navEvents:"Celebrations",navGallery:"Gallery",together:"Together with our families",invite:"Request the pleasure of your company",weddingDate:"Monday, 18 January 2027",blessing:"With love, joy and the blessings of our families",openInvite:"Explore invitation",countLabel:"THE COUNTDOWN",countTitle:"Until we say “I do”",countSub:"We cannot wait to celebrate with you.",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",eventsEyebrow:"SAVE THE DATES",eventsTitle:"Our Celebrations",eventsSub:"Two special days, one beautiful beginning.",weddingLabel:"THE WEDDING",weddingTitle:"Wedding Ceremony",receptionLabel:"THE RECEPTION",receptionTitle:"Wedding Reception",nepal:"Kathmandu, Nepal",timeTBA:"Time to be announced",directions:"Get directions",eventNote:"Mehendi details will be added soon.",galleryEyebrow:"A FEW MEMORIES",galleryTitle:"Our Gallery",gallerySub:"A little glimpse of our story.",addPhoto:"＋ Add your photo",galleryHint:"Choose photos to preview them. To publish, add image files to the website folder.",rsvpEyebrow:"KINDLY REPLY",rsvpTitle:"Will you join us?",rsvpSub:"Your presence will make our celebration even more special.",rsvpText:"Please let us know if you can celebrate with us.",nameLabel:"Your name",attendanceLabel:"Will you be attending?",eventChoiceLabel:"Which event?",guestCountLabel:"Number of guests (including you)",rsvpButton:"Prepare RSVP message",rsvpHint:"This prepares a message you can send to the hosts. A connected RSVP form can be added later.",closing:"Your presence is our greatest gift",closingSub:"With warm regards,"},
+ne:{navHome:"स्वागत",navRsvp:"उपस्थिति",navEvents:"समारोहहरू",navGallery:"तस्बिरहरू",together:"हाम्रा परिवारहरूको साथमा",invite:"यहाँको गरिमामय उपस्थितिका लागि हार्दिक निमन्त्रणा",weddingDate:"सोमबार, १८ जनवरी २०२७",blessing:"माया, खुशी र परिवारको आशीर्वादसहित",openInvite:"निमन्त्रणा हेर्नुहोस्",countLabel:"उल्टो गन्ती",countTitle:"शुभ विवाहको प्रतीक्षा",countSub:"यहाँहरूसँग खुशी बाँड्न आतुर छौँ।",days:"दिन",hours:"घण्टा",minutes:"मिनेट",seconds:"सेकेन्ड",eventsEyebrow:"मिति सुरक्षित राख्नुहोस्",eventsTitle:"हाम्रा समारोहहरू",eventsSub:"दुई विशेष दिन, एउटा सुन्दर सुरुवात।",weddingLabel:"विवाह समारोह",weddingTitle:"शुभ विवाह",receptionLabel:"रिसेप्सन",receptionTitle:"विवाह समारोहको स्वागत",nepal:"काठमाडौं, नेपाल",timeTBA:"समय पछि जानकारी गराइनेछ",directions:"बाटो हेर्नुहोस्",eventNote:"मेहन्दीको विवरण चाँडै थपिनेछ।",galleryEyebrow:"केही सम्झनाहरू",galleryTitle:"तस्बिर संग्रह",gallerySub:"हाम्रो यात्राको सानो झलक।",addPhoto:"＋ तस्बिर थप्नुहोस्",galleryHint:"तस्बिर हेर्न चयन गर्नुहोस्। प्रकाशित गर्न वेबसाइट फोल्डरमा तस्बिर राख्नुपर्छ।",rsvpEyebrow:"कृपया जानकारी दिनुहोला",rsvpTitle:"यहाँ उपस्थित हुनुहुनेछ?",rsvpSub:"यहाँको उपस्थितिले हाम्रो खुशी अझ विशेष हुनेछ।",rsvpText:"समारोहमा उपस्थित हुन सक्नुहुन्छ कि जानकारी दिनुहोला।",nameLabel:"तपाईंको नाम",attendanceLabel:"उपस्थित हुनुहुन्छ?",eventChoiceLabel:"कुन समारोहमा?",guestCountLabel:"जम्मा पाहुना संख्या",rsvpButton:"जवाफको सन्देश तयार गर्नुहोस्",rsvpHint:"यसले आयोजकलाई पठाउने सन्देश तयार गर्छ। पछि अनलाइन RSVP फारम पनि जोड्न सकिन्छ।",closing:"यहाँको उपस्थिति नै हाम्रो लागि सबैभन्दा ठूलो उपहार हो",closingSub:"सादर,"},
+hi:{navHome:"स्वागत",navRsvp:"उपस्थिति",navEvents:"समारोह",navGallery:"तस्वीरें",together:"अपने परिवारों के साथ",invite:"आपकी गरिमामयी उपस्थिति सादर आमंत्रित है",weddingDate:"सोमवार, १८ जनवरी २०२७",blessing:"प्रेम, आनंद और परिवार के आशीर्वाद के साथ",openInvite:"निमंत्रण देखें",countLabel:"उलटी गिनती",countTitle:"शुभ विवाह की प्रतीक्षा",countSub:"आपके साथ यह खुशी मनाने के लिए उत्सुक हैं।",days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",eventsEyebrow:"तिथि सुरक्षित रखें",eventsTitle:"हमारे समारोह",eventsSub:"दो खास दिन, एक सुंदर शुरुआत।",weddingLabel:"विवाह",weddingTitle:"विवाह समारोह",receptionLabel:"रिसेप्शन",receptionTitle:"विवाह स्वागत समारोह",nepal:"काठमांडू, नेपाल",timeTBA:"समय की जानकारी शीघ्र दी जाएगी",directions:"रास्ता देखें",eventNote:"मेहंदी का विवरण शीघ्र जोड़ा जाएगा।",galleryEyebrow:"कुछ यादें",galleryTitle:"हमारी तस्वीरें",gallerySub:"हमारी कहानी की एक छोटी सी झलक।",addPhoto:"＋ तस्वीर जोड़ें",galleryHint:"तस्वीर देखने के लिए चुनें। प्रकाशित करने के लिए तस्वीरें वेबसाइट फ़ोल्डर में जोड़ें।",rsvpEyebrow:"कृपया जवाब दें",rsvpTitle:"क्या आप हमारे साथ शामिल होंगे?",rsvpSub:"आपकी उपस्थिति हमारी खुशी को और खास बनाएगी।",rsvpText:"कृपया बताएं कि आप समारोह में शामिल हो पाएंगे या नहीं।",nameLabel:"आपका नाम",attendanceLabel:"क्या आप शामिल होंगे?",eventChoiceLabel:"कौन सा समारोह?",guestCountLabel:"मेहमानों की संख्या",rsvpButton:"जवाब का संदेश तैयार करें",rsvpHint:"इससे मेज़बानों को भेजने के लिए संदेश तैयार होगा। बाद में ऑनलाइन RSVP फ़ॉर्म जोड़ा जा सकता है।",closing:"आपकी उपस्थिति ही हमारा सबसे बड़ा उपहार है",closingSub:"सादर,"}
 };
-let currentLang="en";
-function setLanguage(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.textContent=translations[lang][key]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang))}
+const extra={"Guest guide": ["पाहुना जानकारी", "अतिथि जानकारी"], "A few things to help you plan your day.": ["तपाईंको दिनको योजनाका लागि केही जानकारी।", "आपके दिन की योजना के लिए कुछ जानकारी।"], "Getting there": ["कसरी पुग्ने", "कैसे पहुँचें"], "Park at the Chandragiri Cable Car Bottom Station and take the cable car up to the resort.": ["चन्द्रागिरि केबलकारको तल्लो स्टेसनमा गाडी पार्क गरी केबलकारबाट रिसोर्टसम्म जानुहोस्।", "चंद्रागिरि केबल कार के निचले स्टेशन पर गाड़ी पार्क करें और केबल कार से रिसॉर्ट तक जाएँ।"], "What to wear": ["पहिरन", "क्या पहनें"], "January is cold on the hill. Bring a warm layer and comfortable shoes.": ["माघमा डाँडामा चिसो हुन्छ। न्यानो कपडा र आरामदायी जुत्ता ल्याउनुहोस्।", "जनवरी में पहाड़ी पर ठंड होती है। गर्म कपड़े और आरामदायक जूते साथ लाएँ।"], "Timing": ["समय", "समय"], "The janti leaves at 8:00 AM and the marriage ceremony is at 10:00 AM.": ["जन्ती बिहान ८:०० बजे प्रस्थान गर्छ र विवाह समारोह १०:०० बजे हुनेछ।", "बारात सुबह ८:०० बजे प्रस्थान करेगी और विवाह समारोह १०:०० बजे होगा।"], "Reception": ["रिसेप्सन", "रिसेप्शन"], "Join us in Baluwatar on 20 January from 5:00 PM.": ["२० जनवरी साँझ ५:०० बजेदेखि बालुवाटारमा हामीसँग सामेल हुनुहोस्।", "२० जनवरी को शाम ५:०० बजे से बालुवाटार में हमारे साथ शामिल हों।"], "Abhishek": ["अभिषेक", "अभिषेक"], "Mahima": ["महिमा", "महिमा"], "Abhishek & Mahima": ["अभिषेक र महिमा", "अभिषेक और महिमा"], "सोमबार, ४ माघ २०८३": ["सोमबार, ४ माघ २०८३", "सोमवार, ४ माघ २०८३"], "सोमबार · ४ माघ २०८३": ["सोमबार · ४ माघ २०८३", "सोमवार · ४ माघ २०८३"], "बुधबार · ६ माघ २०८३": ["बुधबार · ६ माघ २०८३", "बुधवार · ६ माघ २०८३"], "Monday · 18 January 2027": ["सोमबार · १८ जनवरी २०२७", "सोमवार · १८ जनवरी २०२७"], "Wednesday · 20 January 2027": ["बुधबार · २० जनवरी २०२७", "बुधवार · २० जनवरी २०२७"], "Chandragiri Hills Resort": ["चन्द्रागिरि हिल्स रिसोर्ट", "चंद्रागिरि हिल्स रिसॉर्ट"], "Kathmandu, Nepal": ["काठमाडौं, नेपाल", "काठमांडू, नेपाल"], "Janti departure:": ["जन्ती प्रस्थान:", "बारात प्रस्थान:"], "8:00 AM": ["बिहान ८:००", "सुबह ८:००"], "Janti starting point:": ["जन्ती सुरु हुने स्थान:", "बारात शुरू होने का स्थान:"], "Marriage ceremony:": ["विवाह समारोह:", "विवाह समारोह:"], "10:00 AM": ["बिहान १०:००", "सुबह १०:००"], "Parking:": ["पार्किङ:", "पार्किंग:"], "Chandragiri Hills Cable Car Bottom Station": ["चन्द्रागिरि हिल्स केबलकार तल्लो स्टेसन", "चंद्रागिरि हिल्स केबल कार निचला स्टेशन"], "Guests will park at the bottom station and enjoy the cable car ride up to Chandragiri Hills Resort.": ["पाहुनाहरूले तल्लो स्टेसनमा गाडी पार्क गरी केबलकार यात्राको आनन्द लिँदै चन्द्रागिरि हिल्स रिसोर्ट पुग्नुहुनेछ।", "अतिथि निचले स्टेशन पर गाड़ी पार्क करके केबल कार की सवारी का आनंद लेते हुए चंद्रागिरि हिल्स रिसॉर्ट पहुँचेंगे।"], "Janti starting point": ["जन्ती सुरु हुने स्थान", "बारात शुरू होने का स्थान"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Taaj Reception Banquet and Event Venue": ["ताज रिसेप्सन ब्याङ्क्वेट एन्ड इभेन्ट भेन्यू", "ताज रिसेप्शन बैंक्वेट एंड इवेंट वेन्यू"], "Baluwatar, Kathmandu": ["बालुवाटार, काठमाडौं", "बालुवाटार, काठमांडू"], "From 5:00 PM onwards": ["साँझ ५:०० बजेदेखि", "शाम ५:०० बजे से"], "Yes, gladly!": ["हुन्छ, खुशीसाथ!", "हाँ, खुशी से!"], "Regretfully, no": ["माफ गर्नुहोस्, आउन सक्दिनँ", "क्षमा करें, नहीं आ पाएँगे"], "Wedding – 18 January": ["विवाह – १८ जनवरी", "विवाह – १८ जनवरी"], "Reception – 20 January": ["रिसेप्सन – २० जनवरी", "रिसेप्शन – २० जनवरी"], "Both": ["दुवै", "दोनों"], "1": ["१", "१"], "2": ["२", "२"], "3": ["३", "३"], "4": ["४", "४"], "5+": ["५+", "५+"], "सप्रेम निमन्त्रणा · सादर आमन्त्रण": ["सप्रेम निमन्त्रणा · सादर आमन्त्रण", "सप्रेम निमंत्रण · सादर आमंत्रण"], "Made with love ·": ["मायाले बनाइएको ·", "प्यार से बनाया गया ·"]};
+Object.assign(extra,{"Janti departure": ["जन्ती प्रस्थान", "बारात प्रस्थान"], "Personal home": ["निज निवास", "निजी निवास"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Marriage ceremony": ["विवाह समारोह", "विवाह समारोह"], "Open map": ["नक्सा हेर्नुहोस्", "नक्शा देखें"]});
+const texts=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){const n=walker.currentNode,k=n.textContent.replace(/\s+/g," ").trim();if(extra[k]&&!n.parentElement.closest("[data-i18n],script"))texts.push([n,n.textContent,k])}
+const guest=new URLSearchParams(location.search).get("name");
+function setLanguage(lang){
+document.documentElement.lang=lang;
+const i=lang==="ne"?0:1;
+document.querySelectorAll("[data-i18n]").forEach(el=>{const v=translations[lang][el.dataset.i18n];if(v)el.textContent=v});
+texts.forEach(([n,en,k])=>{n.textContent=lang==="en"?en:" "+extra[k][i]+" "});
+document.getElementById("guestName").placeholder={en:"Full name",ne:"पूरा नाम",hi:"पूरा नाम"}[lang];
+document.title={en:"Abhishek & Mahima | Wedding Invitation",ne:"अभिषेक र महिमा | विवाह निमन्त्रणा",hi:"अभिषेक और महिमा | विवाह निमंत्रण"}[lang];
+if(guest)document.getElementById("guestGreeting").textContent={en:`Dear ${guest}, we would be delighted to have you with us.`,ne:`आदरणीय ${guest}, यहाँको उपस्थितिले हामीलाई अत्यन्त खुशी लाग्नेछ।`,hi:`प्रिय ${guest}, आपकी उपस्थिति से हमें बहुत खुशी होगी।`}[lang];
+document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
-const params=new URLSearchParams(location.search);const guest=params.get("name");if(guest){document.getElementById("guestGreeting").textContent=`Dear ${guest}, we would be delighted to have you with us.`;document.getElementById("guestName").value=guest}
+if(guest){document.getElementById("guestName").value=guest;setLanguage("en")}
 function updateCountdown(){const target=new Date("2027-01-18T10:00:00+05:45").getTime();let diff=target-Date.now();if(diff<0)diff=0;const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById("days").textContent=d;document.getElementById("hours").textContent=String(h).padStart(2,"0");document.getElementById("minutes").textContent=String(m).padStart(2,"0");document.getElementById("seconds").textContent=String(s).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
-function previewPhoto(input,index){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{const label=input.parentElement;label.innerHTML="";const img=document.createElement("img");img.src=e.target.result;img.alt="Wedding gallery photo "+(index+1);label.appendChild(img)};reader.readAsDataURL(file)}
-document.getElementById("rsvpForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("guestName").value.trim();const attendance=document.getElementById("attendance").value;const event=document.getElementById("eventChoice").value;const count=document.getElementById("guestCount").value;const msg=`Wedding RSVP – Abhishek & Mahima%0AName: ${encodeURIComponent(name)}%0AAttendance: ${encodeURIComponent(attendance)}%0AEvent: ${encodeURIComponent(event)}%0AGuests: ${encodeURIComponent(count)}`;const text=`Wedding RSVP – Abhishek & Mahima\nName: ${name}\nAttendance: ${attendance}\nEvent: ${event}\nGuests: ${count}`;if(navigator.share){navigator.share({title:"Wedding RSVP",text}).catch(()=>{})}else{window.location.href="https://wa.me/?text="+msg}});
+// Paste your Google Apps Script web app link between the quotes
+const RSVP_URL="https://script.google.com/macros/s/AKfycbxGCuQtm3wZJdjB7oLJ7upmlKdU3rvI9rNGsAv6AZCpJo_sUNfWTZcC32s8pP4BI-EQqA/exec";
+if(RSVP_URL){
+  Object.assign(translations.en,{rsvpButton:"Send RSVP",rsvpHint:"Your reply goes directly to the couple."});
+  Object.assign(translations.ne,{rsvpButton:"जवाफ पठाउनुहोस्",rsvpHint:"तपाईंको जवाफ सिधै वरवधूलाई पुग्छ।"});
+  Object.assign(translations.hi,{rsvpButton:"जवाब भेजें",rsvpHint:"आपका जवाब सीधे वर-वधू तक पहुँचेगा।"});
+  setLanguage(document.documentElement.lang);
+}
+const rsvpForm=document.getElementById("rsvpForm");
+const status=document.createElement("p");status.setAttribute("role","status");rsvpForm.after(status);
+rsvpForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const lang=document.documentElement.lang;
+  const el=id=>document.getElementById(id);
+  const pick=id=>el(id).selectedOptions[0].text.trim();
+  const name=el("guestName").value.trim();
+  if(!RSVP_URL){
+    const text=`Wedding RSVP – Abhishek & Mahima\nName: ${name}\nAttendance: ${pick("attendance")}\nEvent: ${pick("eventChoice")}\nGuests: ${pick("guestCount")}`;
+    if(navigator.share)navigator.share({title:"Wedding RSVP",text}).catch(()=>{});
+    else location.href="https://wa.me/?text="+encodeURIComponent(text);
+    return;
+  }
+  const msg={en:["Sending…","Thank you! Your reply has been received.","Could not send. Please try again."],ne:["पठाउँदै…","धन्यवाद! तपाईंको जवाफ प्राप्त भयो।","पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।"],hi:["भेजा जा रहा है…","धन्यवाद! आपका जवाब मिल गया है।","भेजा नहीं जा सका। कृपया फिर कोशिश करें।"]}[lang];
+  const button=rsvpForm.querySelector("button");button.disabled=true;status.textContent=msg[0];
+  const data=new URLSearchParams({name,attending:el("attendance").value,event:["Wedding","Reception","Both"][el("eventChoice").selectedIndex],guests:["1","2","3","4","5+"][el("guestCount").selectedIndex],language:lang});
+  try{
+    const r=await fetch(RSVP_URL,{method:"POST",body:data});
+    if(!(await r.json()).ok)throw new Error();
+    status.textContent=msg[1];rsvpForm.reset();
+  }catch(err){status.textContent=msg[2]}
+  button.disabled=false;
+});
 </script>
 </body>
 </html>
