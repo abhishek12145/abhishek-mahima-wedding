@@ -81,6 +81,11 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
 .place{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;padding:11px 13px;border:1px solid var(--gold);border-radius:8px;color:var(--maroon);text-decoration:none;font-size:13px}
 .place small{white-space:nowrap;text-decoration:underline}
 .place:hover,.place:focus-visible{background:#f7ead0}
+.more{display:grid;gap:12px}.more:empty{display:none}.more label{display:block}
+.rsvp-form [hidden]{display:none}
+.ask{margin:18px 0 0}
+.ask p{margin:0 0 10px;font-weight:600;color:var(--maroon)}
+.navlinks button[data-tab="rsvp"]:not(.active){background:var(--gold);border-color:var(--gold);color:#3f0d15}
 </style>
 </head>
 <body>
@@ -109,6 +114,7 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
     <a class="btn" href="#" onclick="document.querySelector('[data-tab=celebrations]').click(); return false;" data-i18n="openInvite">
   Explore invitation
 </a>
+    <div class="ask"><p data-i18n="askText">Kindly confirm your attendance</p><button type="button" class="btn go-rsvp" data-i18n="askButton">RSVP now</button></div>
     <p id="guestGreeting" style="color:var(--maroon);font-size:13px;margin-top:18px"></p>
   </div>
 </section>
@@ -153,10 +159,11 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
 <div class="rsvp">
     <p data-i18n="rsvpText">Please let us know if you can celebrate with us.</p>
     <form class="rsvp-form" id="rsvpForm">
-      <div><label for="guestName" data-i18n="nameLabel">Your name</label><input id="guestName" required placeholder="Full name"></div>
+      <div><label for="guestName" data-i18n="nameLabel">Your name</label><input id="guestName" required pattern=".*\S.*" placeholder="Full name"></div>
       <div><label for="attendance" data-i18n="attendanceLabel">Will you be attending?</label><select id="attendance"><option value="Yes">Yes, gladly!</option><option value="No">Regretfully, no</option></select></div>
       <div><label for="eventChoice" data-i18n="eventChoiceLabel">Which event?</label><select id="eventChoice"><option>Wedding – 18 January</option><option>Reception – 20 January</option><option>Both</option></select></div>
-      <div><label for="guestCount" data-i18n="guestCountLabel">Number of guests (including you)</label><select id="guestCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <div><label for="guestCount" data-i18n="guestCountLabel">Number of guests (including you)</label><select id="guestCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div id="moreNames" class="more"></div>
       <button class="btn" type="submit" data-i18n="rsvpButton">Prepare RSVP message</button>
     </form>
     <p class="lang-note" data-i18n="rsvpHint">This prepares a message you can send to the hosts. A connected RSVP form can be added later.</p>
@@ -207,6 +214,7 @@ hi:{navHome:"स्वागत",navRsvp:"उपस्थिति",navEvents:"�
 };
 const extra={"Guest guide": ["पाहुना जानकारी", "अतिथि जानकारी"], "A few things to help you plan your day.": ["तपाईंको दिनको योजनाका लागि केही जानकारी।", "आपके दिन की योजना के लिए कुछ जानकारी।"], "Getting there": ["कसरी पुग्ने", "कैसे पहुँचें"], "Park at the Chandragiri Cable Car Bottom Station and take the cable car up to the resort.": ["चन्द्रागिरि केबलकारको तल्लो स्टेसनमा गाडी पार्क गरी केबलकारबाट रिसोर्टसम्म जानुहोस्।", "चंद्रागिरि केबल कार के निचले स्टेशन पर गाड़ी पार्क करें और केबल कार से रिसॉर्ट तक जाएँ।"], "What to wear": ["पहिरन", "क्या पहनें"], "January is cold on the hill. Bring a warm layer and comfortable shoes.": ["माघमा डाँडामा चिसो हुन्छ। न्यानो कपडा र आरामदायी जुत्ता ल्याउनुहोस्।", "जनवरी में पहाड़ी पर ठंड होती है। गर्म कपड़े और आरामदायक जूते साथ लाएँ।"], "Timing": ["समय", "समय"], "The janti leaves at 8:00 AM and the marriage ceremony is at 10:00 AM.": ["जन्ती बिहान ८:०० बजे प्रस्थान गर्छ र विवाह समारोह १०:०० बजे हुनेछ।", "बारात सुबह ८:०० बजे प्रस्थान करेगी और विवाह समारोह १०:०० बजे होगा।"], "Reception": ["रिसेप्सन", "रिसेप्शन"], "Join us in Baluwatar on 20 January from 5:00 PM.": ["२० जनवरी साँझ ५:०० बजेदेखि बालुवाटारमा हामीसँग सामेल हुनुहोस्।", "२० जनवरी को शाम ५:०० बजे से बालुवाटार में हमारे साथ शामिल हों।"], "Abhishek": ["अभिषेक", "अभिषेक"], "Mahima": ["महिमा", "महिमा"], "Abhishek & Mahima": ["अभिषेक र महिमा", "अभिषेक और महिमा"], "सोमबार, ४ माघ २०८३": ["सोमबार, ४ माघ २०८३", "सोमवार, ४ माघ २०८३"], "सोमबार · ४ माघ २०८३": ["सोमबार · ४ माघ २०८३", "सोमवार · ४ माघ २०८३"], "बुधबार · ६ माघ २०८३": ["बुधबार · ६ माघ २०८३", "बुधवार · ६ माघ २०८३"], "Monday · 18 January 2027": ["सोमबार · १८ जनवरी २०२७", "सोमवार · १८ जनवरी २०२७"], "Wednesday · 20 January 2027": ["बुधबार · २० जनवरी २०२७", "बुधवार · २० जनवरी २०२७"], "Chandragiri Hills Resort": ["चन्द्रागिरि हिल्स रिसोर्ट", "चंद्रागिरि हिल्स रिसॉर्ट"], "Kathmandu, Nepal": ["काठमाडौं, नेपाल", "काठमांडू, नेपाल"], "Janti departure:": ["जन्ती प्रस्थान:", "बारात प्रस्थान:"], "8:00 AM": ["बिहान ८:००", "सुबह ८:००"], "Janti starting point:": ["जन्ती सुरु हुने स्थान:", "बारात शुरू होने का स्थान:"], "Marriage ceremony:": ["विवाह समारोह:", "विवाह समारोह:"], "10:00 AM": ["बिहान १०:००", "सुबह १०:००"], "Parking:": ["पार्किङ:", "पार्किंग:"], "Chandragiri Hills Cable Car Bottom Station": ["चन्द्रागिरि हिल्स केबलकार तल्लो स्टेसन", "चंद्रागिरि हिल्स केबल कार निचला स्टेशन"], "Guests will park at the bottom station and enjoy the cable car ride up to Chandragiri Hills Resort.": ["पाहुनाहरूले तल्लो स्टेसनमा गाडी पार्क गरी केबलकार यात्राको आनन्द लिँदै चन्द्रागिरि हिल्स रिसोर्ट पुग्नुहुनेछ।", "अतिथि निचले स्टेशन पर गाड़ी पार्क करके केबल कार की सवारी का आनंद लेते हुए चंद्रागिरि हिल्स रिसॉर्ट पहुँचेंगे।"], "Janti starting point": ["जन्ती सुरु हुने स्थान", "बारात शुरू होने का स्थान"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Taaj Reception Banquet and Event Venue": ["ताज रिसेप्सन ब्याङ्क्वेट एन्ड इभेन्ट भेन्यू", "ताज रिसेप्शन बैंक्वेट एंड इवेंट वेन्यू"], "Baluwatar, Kathmandu": ["बालुवाटार, काठमाडौं", "बालुवाटार, काठमांडू"], "From 5:00 PM onwards": ["साँझ ५:०० बजेदेखि", "शाम ५:०० बजे से"], "Yes, gladly!": ["हुन्छ, खुशीसाथ!", "हाँ, खुशी से!"], "Regretfully, no": ["माफ गर्नुहोस्, आउन सक्दिनँ", "क्षमा करें, नहीं आ पाएँगे"], "Wedding – 18 January": ["विवाह – १८ जनवरी", "विवाह – १८ जनवरी"], "Reception – 20 January": ["रिसेप्सन – २० जनवरी", "रिसेप्शन – २० जनवरी"], "Both": ["दुवै", "दोनों"], "1": ["१", "१"], "2": ["२", "२"], "3": ["३", "३"], "4": ["४", "४"], "5+": ["५+", "५+"], "सप्रेम निमन्त्रणा · सादर आमन्त्रण": ["सप्रेम निमन्त्रणा · सादर आमन्त्रण", "सप्रेम निमंत्रण · सादर आमंत्रण"], "Made with love ·": ["मायाले बनाइएको ·", "प्यार से बनाया गया ·"]};
 Object.assign(extra,{"Janti departure": ["जन्ती प्रस्थान", "बारात प्रस्थान"], "Personal home": ["निज निवास", "निजी निवास"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Marriage ceremony": ["विवाह समारोह", "विवाह समारोह"], "Open map": ["नक्सा हेर्नुहोस्", "नक्शा देखें"]});
+Object.assign(extra,{"5": ["५", "५"], "6": ["६", "६"], "7": ["७", "७"], "8": ["८", "८"], "9": ["९", "९"], "10": ["१०", "१०"]});
 const texts=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){const n=walker.currentNode,k=n.textContent.replace(/\s+/g," ").trim();if(extra[k]&&!n.parentElement.closest("[data-i18n],script"))texts.push([n,n.textContent,k])}
@@ -225,6 +233,27 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
 if(guest){document.getElementById("guestName").value=guest;setLanguage("en")}
 function updateCountdown(){const target=new Date("2027-01-18T10:00:00+05:45").getTime();let diff=target-Date.now();if(diff<0)diff=0;const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById("days").textContent=d;document.getElementById("hours").textContent=String(h).padStart(2,"0");document.getElementById("minutes").textContent=String(m).padStart(2,"0");document.getElementById("seconds").textContent=String(s).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
+Object.assign(translations.en,{askText:"Kindly confirm your attendance",askButton:"RSVP now",askFloat:"Please RSVP"});
+Object.assign(translations.ne,{askText:"कृपया आफ्नो उपस्थिति जनाउनुहोला",askButton:"अहिले जवाफ दिनुहोस्",askFloat:"उपस्थिति जनाउनुहोस्"});
+Object.assign(translations.hi,{askText:"कृपया अपनी उपस्थिति की पुष्टि करें",askButton:"अभी जवाब दें",askFloat:"उपस्थिति बताएँ"});
+const more=document.getElementById("moreNames");
+function renderNames(){
+  const going=document.getElementById("attendance").value==="Yes";
+  const count=going?document.getElementById("guestCount").selectedIndex+1:1;
+  document.getElementById("guestCount").parentElement.hidden=!going;
+  const old=[...more.querySelectorAll("input")].map(i=>i.value);
+  const word={en:"Name of guest",ne:"पाहुनाको नाम",hi:"मेहमान का नाम"}[document.documentElement.lang];
+  more.innerHTML="";
+  for(let i=2;i<=count;i++){
+    const label=document.createElement("label"),input=document.createElement("input");
+    label.textContent=word+" "+i;input.required=true;input.pattern=".*\\S.*";input.value=old[i-2]||"";
+    label.append(input);more.append(label);
+  }
+}
+["attendance","guestCount"].forEach(id=>document.getElementById(id).addEventListener("change",renderNames));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",renderNames));
+document.querySelectorAll(".go-rsvp").forEach(b=>b.addEventListener("click",()=>document.querySelector('[data-tab="rsvp"]').click()));
+setLanguage(document.documentElement.lang);
 // Paste your Google Apps Script web app link between the quotes
 const RSVP_URL="https://script.google.com/macros/s/AKfycbxGCuQtm3wZJdjB7oLJ7upmlKdU3rvI9rNGsAv6AZCpJo_sUNfWTZcC32s8pP4BI-EQqA/exec";
 if(RSVP_URL){
@@ -240,20 +269,20 @@ rsvpForm.addEventListener("submit",async e=>{
   const lang=document.documentElement.lang;
   const el=id=>document.getElementById(id);
   const pick=id=>el(id).selectedOptions[0].text.trim();
-  const name=el("guestName").value.trim();
+  const name=[el("guestName"),...more.querySelectorAll("input")].map(i=>i.value.trim()).join(", ");
   if(!RSVP_URL){
-    const text=`Wedding RSVP – Abhishek & Mahima\nName: ${name}\nAttendance: ${pick("attendance")}\nEvent: ${pick("eventChoice")}\nGuests: ${pick("guestCount")}`;
+    const text=`Wedding RSVP – Abhishek & Mahima\nName: ${name}\nAttendance: ${pick("attendance")}\nEvent: ${pick("eventChoice")}\nGuests: ${el("attendance").value==="Yes"?pick("guestCount"):0}`;
     if(navigator.share)navigator.share({title:"Wedding RSVP",text}).catch(()=>{});
     else location.href="https://wa.me/?text="+encodeURIComponent(text);
     return;
   }
   const msg={en:["Sending…","Thank you! Your reply has been received.","Could not send. Please try again."],ne:["पठाउँदै…","धन्यवाद! तपाईंको जवाफ प्राप्त भयो।","पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।"],hi:["भेजा जा रहा है…","धन्यवाद! आपका जवाब मिल गया है।","भेजा नहीं जा सका। कृपया फिर कोशिश करें।"]}[lang];
   const button=rsvpForm.querySelector("button");button.disabled=true;status.textContent=msg[0];
-  const data=new URLSearchParams({name,attending:el("attendance").value,event:["Wedding","Reception","Both"][el("eventChoice").selectedIndex],guests:["1","2","3","4","5+"][el("guestCount").selectedIndex],language:lang});
+  const data=new URLSearchParams({name,attending:el("attendance").value,event:["Wedding","Reception","Both"][el("eventChoice").selectedIndex],guests:el("attendance").value==="Yes"?el("guestCount").selectedIndex+1:0,language:lang});
   try{
     const r=await fetch(RSVP_URL,{method:"POST",body:data});
     if(!(await r.json()).ok)throw new Error();
-    status.textContent=msg[1];rsvpForm.reset();
+    status.textContent=msg[1];rsvpForm.reset();renderNames();document.body.classList.add("replied");
   }catch(err){status.textContent=msg[2]}
   button.disabled=false;
 });
