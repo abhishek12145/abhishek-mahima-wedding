@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ne">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,46 +86,100 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
 .ask{margin:18px 0 0}
 .ask p{margin:0 0 10px;font-weight:600;color:var(--maroon)}
 .navlinks button[data-tab="rsvp"]:not(.active){background:var(--gold);border-color:var(--gold);color:#3f0d15}
+
+body{background:radial-gradient(circle at 50% 20%,#c6252d,#a81224 55%,#920b1f) fixed}
+body:before{opacity:.12;z-index:0;background:repeating-linear-gradient(45deg,transparent 0 22px,#f8dc8a 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,#f8dc8a 22px 23px)}
+main,.topbar{position:relative}.topbar{position:sticky;background:rgba(255,246,230,.97)}
+.card{max-width:620px;margin:auto;position:relative;text-align:center;color:#ffe9a3;font-family:"Noto Sans Devanagari",sans-serif;padding:34px 18px 40px}
+.card.framed{border:1px solid #e6c36a;outline:1px solid #e6c36a;outline-offset:-7px;border-radius:6px}
+.mantra{font-size:clamp(14px,4vw,20px);line-height:1.8;margin:8px 0}
+.title{font-size:clamp(52px,15vw,104px);line-height:1.35;margin:4px 0;font-weight:700;text-shadow:0 3px 4px #5a0712}
+.title.small{font-size:clamp(36px,10vw,56px)}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;color:#eec66a;margin:8px 0}
+.rule:before,.rule:after{content:"";width:min(28%,150px);height:3px;background:linear-gradient(90deg,transparent,#eec66a)}
+.rule:after{transform:scaleX(-1)}
+.arch{position:relative;width:min(84%,400px);aspect-ratio:1/1;margin:28px auto 22px;border:4px solid #eec66a;outline:2px solid #eec66a;outline-offset:5px;border-radius:50% 50% 18px 18px/45% 45% 18px 18px;background:#f8e3b4}
+.arch.small{width:min(62%,260px)}
+.arch img,.arch span{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.arch span{display:grid;place-items:center;color:#8d1f32;font-size:14px}
+.arch:after{content:"✿";position:absolute;top:-19px;left:50%;translate:-50%;width:32px;height:32px;line-height:30px;border-radius:50%;background:#a81224;border:2px solid #eec66a;color:#f3a9b8}
+.names{font-size:clamp(24px,6.5vw,36px);line-height:1.5;margin:10px 0 4px}
+.lead{font-size:clamp(16px,4.3vw,19px);line-height:2.1}
+.fill{border-bottom:1px dashed #ffe9a3;opacity:.75}
+.family{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin:22px 0}
+.family h3{margin:0 0 4px;font-size:18px}.family p{margin:0;font-size:15px}
+.gold{background:transparent;border:1px solid #eec66a;color:#ffe9a3;border-radius:6px;padding:10px 18px;margin-top:20px;font:500 16px "Noto Sans Devanagari",sans-serif;cursor:pointer}
+.deco{position:absolute;pointer-events:none;width:clamp(60px,17vw,110px);fill:none}
+.tl{top:6px;left:0}.tr{top:6px;right:0;transform:scaleX(-1)}
+.spark{width:clamp(34px,10vw,60px);top:24%;left:2px}.spark.r{left:auto;right:2px;top:40%}
+.navlinks{flex-wrap:wrap}
+@media(max-width:620px){.navlinks{display:grid;grid-template-columns:repeat(3,1fr)}}
+main .tab-panel{--paper2:transparent;--maroon:#ffe9a3;--muted:#ffe9a3;--ink:#ffe9a3;--line:#e6c36a;max-width:660px;margin:auto;position:relative;padding:34px 16px;color:#ffe9a3;border:1px solid #e6c36a;outline:1px solid #e6c36a;outline-offset:-7px;border-radius:6px;font-family:"Noto Sans Devanagari",sans-serif;text-align:center}
+.tab-panel h2,.tab-panel h3,.tab-panel .when,.tab-panel .date{font-family:"Noto Sans Devanagari",sans-serif!important}
+.tab-panel .section-head h2{font-size:clamp(28px,8vw,42px);line-height:1.5}
+.tab-panel .section-head h2:after{content:"✿";display:block;font-size:22px;color:#eec66a}
+.tab-panel .cards{grid-template-columns:1fr}
+.tab-panel .btn{background:transparent;color:#ffe9a3;border-color:#eec66a;border-radius:6px}
+.tab-panel .section{padding:36px 0 0}
+.tab-panel .place:hover,.tab-panel .place:focus-visible{background:#ffffff1a}
+.tab-panel input,.tab-panel select{color:#3c2020!important}
+.mantra,[data-i18n=body]{white-space:pre-line}.family .wide{grid-column:1/-1}
+.family p{white-space:pre-line}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">A <span style="color:var(--gold)">&</span> M</div>
+  <div class="brand" data-i18n="brand">A&M</div>
   <nav class="navlinks">
-  <button class="active" data-tab="home" data-i18n="navHome">Welcome</button>
+  <button class="active" data-tab="home" data-i18n="navCover">Home</button>
+  <button data-tab="invitation" data-i18n="navInvite">Invitation</button>
+  <button data-tab="family" data-i18n="navFamily">Family</button>
   <button data-tab="celebrations" data-i18n="navEvents">Events</button>
-  <button data-tab="guide">Guest guide</button>
+  <button data-tab="guide" data-i18n="navGuide">Guest guide</button>
   <button data-tab="rsvp" data-i18n="navRsvp">RSVP</button>
 </nav>
   <div class="languages" aria-label="Choose language">
-    <button class="active" data-lang="en">EN</button><button data-lang="ne">नेपाली</button><button data-lang="hi">हिन्दी</button>
+    <button class="active" data-lang="ne">नेपाली</button><button data-lang="hi">हिन्दी</button><button data-lang="en">EN</button>
   </div>
 </header>
 <main>
-<section class="hero tab-panel active" id="home">
-  <div class="frame">
-    <div class="om">॥ श्री गणेशाय नमः ॥</div>
-    <div class="eyebrow" data-i18n="together">Together with our families</div>
-    <h1>Abhishek<br><span class="amp">&</span><br>Mahima</h1>
-    <div class="eyebrow" data-i18n="invite">Request the pleasure of your company</div>
-    <div class="motif">✦ ❧ ✦</div>
-    <div class="hero-date"><span data-i18n="weddingDate">Monday, 18 January 2027</span><br><span class="deva">सोमबार, ४ माघ २०८३</span></div>
-    <p class="sub" data-i18n="blessing">With love, joy and the blessings of our families</p>
-    <a class="btn" href="#" onclick="document.querySelector('[data-tab=celebrations]').click(); return false;" data-i18n="openInvite">
-  Explore invitation
-</a>
-    <div class="ask"><p data-i18n="askText">Kindly confirm your attendance</p><button type="button" class="btn go-rsvp" data-i18n="askButton">RSVP now</button></div>
-    <p id="guestGreeting" style="color:var(--maroon);font-size:13px;margin-top:18px"></p>
-  </div>
-</section>
+<svg width="0" height="0" style="position:absolute"><symbol id="bloom" viewBox="0 0 100 100"><path d="M0 8Q40 20 62 55M28 22Q55 15 80 22" stroke="#6d2a1e" stroke-width="2.5" fill="none"/><g transform="translate(22 20) scale(1.2)" fill="#f09ab0"><circle cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffe9a3"/></g><g transform="translate(52 42) scale(1)" fill="#f09ab0"><circle cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffe9a3"/></g><g transform="translate(76 22) scale(0.9)" fill="#f09ab0"><circle cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffe9a3"/></g><g transform="translate(62 62) scale(0.7)" fill="#f09ab0"><circle cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle r="3" fill="#ffe9a3"/></g></symbol><symbol id="spark" viewBox="0 0 60 60"><path d="M30 2V20M30 40V58M2 30H20M40 30H58M10 10L22 22M38 38L50 50M50 10L38 22M22 38L10 50" stroke="#f8dc8a" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/></symbol></svg>
+<section class="tab-panel active" id="home">
+<div class="card"><svg class="deco tl" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco tr" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco spark" viewBox="0 0 60 60"><use href="#spark"/></svg><svg class="deco spark r" viewBox="0 0 60 60"><use href="#spark"/></svg>
+<p class="mantra" data-i18n="mantra">Mangalam Bhagwan Vishnuh, Mangalam Garudadhwajah.
+Mangalam Pundarikakshah, Mangalaya Tano Harih.</p>
+<div class="rule">✿</div><h1 class="title" data-i18n="title">Shubh Vivah</h1><div class="rule">✿</div>
+<h2 class="names" data-i18n="couple">Abhishek Shah & Mahima Joshi</h2>
+<p class="lead" data-i18n="janti">Invitation to the Janti</p>
+<button type="button" class="gold" data-go="invitation" data-i18n="view">View invitation</button>
+</div></section>
 
+<section class="tab-panel" id="invitation">
+<div class="card"><svg class="deco tl" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco tr" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco spark" viewBox="0 0 60 60"><use href="#spark"/></svg><svg class="deco spark r" viewBox="0 0 60 60"><use href="#spark"/></svg>
+<p class="mantra" data-i18n="ganesh">॥ Shree Ganeshaya Namah ॥</p>
+<h2 class="title small" data-i18n="cordial">Cordial Invitation</h2>
+<h3 class="lead" id="salute" data-i18n="salute">Dear Guest,</h3><div class="rule">✿</div>
+<p class="lead" data-i18n="body">We cordially invite you to grace the auspicious wedding of our son Abhishek Shah (son of Dr. Mahesh Shah and Dr. Prema Shah, Tokha-6, Kathmandu) with Mahima Joshi, daughter of Mr. Bishnu Datta Joshi and Mrs. Parvati Bhatt Joshi of Gothalapani, Baitadi.</p><p class="lead" data-i18n="host">With regards</p><p class="lead"><strong data-i18n="parents">Dr. Mahesh Shah & Dr. Prema Shah</strong></p>
+<button type="button" class="gold" data-go="family" data-i18n="famBtn">Our family</button>
+<button type="button" class="gold go-rsvp" data-i18n="attend">Confirm attendance</button>
+</div></section>
 
-<section class="section tab-panel" id="celebrations">
+<section class="tab-panel" id="family">
+<div class="card"><svg class="deco spark" viewBox="0 0 60 60"><use href="#spark"/></svg><svg class="deco spark r" viewBox="0 0 60 60"><use href="#spark"/></svg>
+<div class="rule">✿</div><h2 class="names" data-i18n="famTitle">With best compliments</h2>
+<div class="family"><div class="wide"><h3 data-i18n="hBless">With the blessings of</h3><p data-i18n="nBless">Late Sitaram Shah & Late Devaki Shah</p></div><div class="wide"><h3 data-i18n="hPar">Father / Mother</h3><p data-i18n="parents">Dr. Mahesh Shah & Dr. Prema Shah</p></div><div><h3 data-i18n="hUnc">Uncle / Aunt</h3><p data-i18n="nUnc">Ganesh Shah & Kalyanee Shah</p></div><div><h3 data-i18n="hSis">Sister</h3><p data-i18n="nSis">Dr. Divya Shah</p></div><div><h3 data-i18n="hBro">Brothers</h3><p data-i18n="nBro">Niraj Shah
+Pankaj Shah
+Krishna Kumar Shah</p></div><div><h3 data-i18n="hNie">Nieces</h3><p data-i18n="nNie">Yutika Shah
+Mishka Shah</p></div></div>
+<p class="lead" data-i18n="family">And the entire Shah family</p>
+</div></section>
+
+<section class="section tab-panel" id="celebrations"><svg class="deco tl" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco tr" viewBox="0 0 100 100"><use href="#bloom"/></svg>
   <div class="section-head"><h2 data-i18n="eventsTitle">Our Celebrations</h2><p data-i18n="eventsSub">Two special days, one beautiful beginning.</p></div>
   <div class="cards">
     <article class="event">
       <h3 data-i18n="weddingTitle">Wedding Ceremony</h3>
-      <div class="date">Monday · 18 January 2027</div><div class="bs">सोमबार · ४ माघ २०८३</div>
+      <div class="date">Monday · 18 January 2027</div><div class="bs">Monday, 4 Magh 2083</div>
       <ol class="plan">
 <li><span class="when">8:00 AM</span><strong>Janti departure</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=27.746583,85.328333" target="_blank" rel="noopener"><span>Personal home</span><small>Open map</small></a></li>
 <li><strong>Parking and cable car</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=Chandragiri+Cable+Car+Bottom+Station+Kathmandu" target="_blank" rel="noopener"><span>Chandragiri Hills Cable Car Bottom Station</span><small>Open map</small></a><p>Guests will park at the bottom station and enjoy the cable car ride up to Chandragiri Hills Resort.</p></li>
@@ -134,15 +188,24 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
     </article>
     <article class="event">
       <h3 data-i18n="receptionTitle">Wedding Reception</h3>
-      <div class="date">Wednesday · 20 January 2027</div><div class="bs">बुधबार · ६ माघ २०८३</div>
+      <div class="date">Wednesday · 20 January 2027</div><div class="bs">Wednesday, 6 Magh 2083</div>
       <ol class="plan">
 <li><span class="when">From 5:00 PM onwards</span><strong>Reception</strong><a class="place" href="https://www.google.com/maps/search/?api=1&query=Taaj+Reception+Banquet+and+Event+Venue+Baluwatar+Kathmandu" target="_blank" rel="noopener"><span>Taaj Reception Banquet and Event Venue</span><small>Open map</small></a><p>Baluwatar, Kathmandu</p></li>
       </ol>
     </article>
   </div>
+<div class="section" id="countdown">
+  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
+  <div class="countdown" aria-live="polite">
+    <div class="countbox"><strong id="days">--</strong><span data-i18n="days">Days</span></div>
+    <div class="countbox"><strong id="hours">--</strong><span data-i18n="hours">Hours</span></div>
+    <div class="countbox"><strong id="minutes">--</strong><span data-i18n="minutes">Minutes</span></div>
+    <div class="countbox"><strong id="seconds">--</strong><span data-i18n="seconds">Seconds</span></div>
+  </div>
+</div>
 </section>
 
-<section class="section tab-panel" id="guide">
+<section class="section tab-panel" id="guide"><svg class="deco tl" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco tr" viewBox="0 0 100 100"><use href="#bloom"/></svg>
   <div class="section-head"><h2>Guest guide</h2><p>A few things to help you plan your day.</p></div>
   <div class="cards">
     <article class="event"><h3>Getting there</h3><p>Park at the Chandragiri Cable Car Bottom Station and take the cable car up to the resort.</p></article>
@@ -152,7 +215,8 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
   </div>
 </section>
 
-<section class="section tab-panel" id="rsvp">
+<section class="section tab-panel" id="rsvp"><svg class="deco tl" viewBox="0 0 100 100"><use href="#bloom"/></svg><svg class="deco tr" viewBox="0 0 100 100"><use href="#bloom"/></svg>
+ <div class="section-head"><h2 data-i18n="rsvpTitle">Will you join us?</h2></div>
  <p data-i18n="rsvpSub">
   Your presence will make our celebration even more special.
 </p>
@@ -168,26 +232,17 @@ html[lang=ne] *,html[lang=hi] *{letter-spacing:0!important}
     </form>
     <p class="lang-note" data-i18n="rsvpHint">This prepares a message you can send to the hosts. A connected RSVP form can be added later.</p>
   </div>
-</section>
-
-<section class="section">
+<div class="section">
   <div class="details">
     <div class="motif">✦ ❧ ✦</div>
     <h2 class="serif" style="font-size:38px;color:var(--maroon)" data-i18n="closing">Your presence is our greatest gift</h2>
-    <p class="deva">सप्रेम निमन्त्रणा · सादर आमन्त्रण</p>
+    <p class="deva">A heartfelt invitation</p>
     <p data-i18n="closingSub">With warm regards,</p>
     <div class="footer-names">Abhishek & Mahima</div>
   </div>
+</div>
 </section>
-<section class="section" id="countdown">
-  <div class="section-head"><div class="eyebrow" data-i18n="countLabel">THE COUNTDOWN</div><p data-i18n="countSub">We cannot wait to celebrate with you.</p></div>
-  <div class="countdown" aria-live="polite">
-    <div class="countbox"><strong id="days">--</strong><span data-i18n="days">Days</span></div>
-    <div class="countbox"><strong id="hours">--</strong><span data-i18n="hours">Hours</span></div>
-    <div class="countbox"><strong id="minutes">--</strong><span data-i18n="minutes">Minutes</span></div>
-    <div class="countbox"><strong id="seconds">--</strong><span data-i18n="seconds">Seconds</span></div>
-  </div>
-</section>
+
 <footer>Made with love · <span class="serif">Abhishek & Mahima</span></footer>
 </main>
 <script>
@@ -215,6 +270,7 @@ hi:{navHome:"स्वागत",navRsvp:"उपस्थिति",navEvents:"�
 const extra={"Guest guide": ["पाहुना जानकारी", "अतिथि जानकारी"], "A few things to help you plan your day.": ["तपाईंको दिनको योजनाका लागि केही जानकारी।", "आपके दिन की योजना के लिए कुछ जानकारी।"], "Getting there": ["कसरी पुग्ने", "कैसे पहुँचें"], "Park at the Chandragiri Cable Car Bottom Station and take the cable car up to the resort.": ["चन्द्रागिरि केबलकारको तल्लो स्टेसनमा गाडी पार्क गरी केबलकारबाट रिसोर्टसम्म जानुहोस्।", "चंद्रागिरि केबल कार के निचले स्टेशन पर गाड़ी पार्क करें और केबल कार से रिसॉर्ट तक जाएँ।"], "What to wear": ["पहिरन", "क्या पहनें"], "January is cold on the hill. Bring a warm layer and comfortable shoes.": ["माघमा डाँडामा चिसो हुन्छ। न्यानो कपडा र आरामदायी जुत्ता ल्याउनुहोस्।", "जनवरी में पहाड़ी पर ठंड होती है। गर्म कपड़े और आरामदायक जूते साथ लाएँ।"], "Timing": ["समय", "समय"], "The janti leaves at 8:00 AM and the marriage ceremony is at 10:00 AM.": ["जन्ती बिहान ८:०० बजे प्रस्थान गर्छ र विवाह समारोह १०:०० बजे हुनेछ।", "बारात सुबह ८:०० बजे प्रस्थान करेगी और विवाह समारोह १०:०० बजे होगा।"], "Reception": ["रिसेप्सन", "रिसेप्शन"], "Join us in Baluwatar on 20 January from 5:00 PM.": ["२० जनवरी साँझ ५:०० बजेदेखि बालुवाटारमा हामीसँग सामेल हुनुहोस्।", "२० जनवरी को शाम ५:०० बजे से बालुवाटार में हमारे साथ शामिल हों।"], "Abhishek": ["अभिषेक", "अभिषेक"], "Mahima": ["महिमा", "महिमा"], "Abhishek & Mahima": ["अभिषेक र महिमा", "अभिषेक और महिमा"], "सोमबार, ४ माघ २०८३": ["सोमबार, ४ माघ २०८३", "सोमवार, ४ माघ २०८३"], "सोमबार · ४ माघ २०८३": ["सोमबार · ४ माघ २०८३", "सोमवार · ४ माघ २०८३"], "बुधबार · ६ माघ २०८३": ["बुधबार · ६ माघ २०८३", "बुधवार · ६ माघ २०८३"], "Monday · 18 January 2027": ["सोमबार · १८ जनवरी २०२७", "सोमवार · १८ जनवरी २०२७"], "Wednesday · 20 January 2027": ["बुधबार · २० जनवरी २०२७", "बुधवार · २० जनवरी २०२७"], "Chandragiri Hills Resort": ["चन्द्रागिरि हिल्स रिसोर्ट", "चंद्रागिरि हिल्स रिसॉर्ट"], "Kathmandu, Nepal": ["काठमाडौं, नेपाल", "काठमांडू, नेपाल"], "Janti departure:": ["जन्ती प्रस्थान:", "बारात प्रस्थान:"], "8:00 AM": ["बिहान ८:००", "सुबह ८:००"], "Janti starting point:": ["जन्ती सुरु हुने स्थान:", "बारात शुरू होने का स्थान:"], "Marriage ceremony:": ["विवाह समारोह:", "विवाह समारोह:"], "10:00 AM": ["बिहान १०:००", "सुबह १०:००"], "Parking:": ["पार्किङ:", "पार्किंग:"], "Chandragiri Hills Cable Car Bottom Station": ["चन्द्रागिरि हिल्स केबलकार तल्लो स्टेसन", "चंद्रागिरि हिल्स केबल कार निचला स्टेशन"], "Guests will park at the bottom station and enjoy the cable car ride up to Chandragiri Hills Resort.": ["पाहुनाहरूले तल्लो स्टेसनमा गाडी पार्क गरी केबलकार यात्राको आनन्द लिँदै चन्द्रागिरि हिल्स रिसोर्ट पुग्नुहुनेछ।", "अतिथि निचले स्टेशन पर गाड़ी पार्क करके केबल कार की सवारी का आनंद लेते हुए चंद्रागिरि हिल्स रिसॉर्ट पहुँचेंगे।"], "Janti starting point": ["जन्ती सुरु हुने स्थान", "बारात शुरू होने का स्थान"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Taaj Reception Banquet and Event Venue": ["ताज रिसेप्सन ब्याङ्क्वेट एन्ड इभेन्ट भेन्यू", "ताज रिसेप्शन बैंक्वेट एंड इवेंट वेन्यू"], "Baluwatar, Kathmandu": ["बालुवाटार, काठमाडौं", "बालुवाटार, काठमांडू"], "From 5:00 PM onwards": ["साँझ ५:०० बजेदेखि", "शाम ५:०० बजे से"], "Yes, gladly!": ["हुन्छ, खुशीसाथ!", "हाँ, खुशी से!"], "Regretfully, no": ["माफ गर्नुहोस्, आउन सक्दिनँ", "क्षमा करें, नहीं आ पाएँगे"], "Wedding – 18 January": ["विवाह – १८ जनवरी", "विवाह – १८ जनवरी"], "Reception – 20 January": ["रिसेप्सन – २० जनवरी", "रिसेप्शन – २० जनवरी"], "Both": ["दुवै", "दोनों"], "1": ["१", "१"], "2": ["२", "२"], "3": ["३", "३"], "4": ["४", "४"], "5+": ["५+", "५+"], "सप्रेम निमन्त्रणा · सादर आमन्त्रण": ["सप्रेम निमन्त्रणा · सादर आमन्त्रण", "सप्रेम निमंत्रण · सादर आमंत्रण"], "Made with love ·": ["मायाले बनाइएको ·", "प्यार से बनाया गया ·"]};
 Object.assign(extra,{"Janti departure": ["जन्ती प्रस्थान", "बारात प्रस्थान"], "Personal home": ["निज निवास", "निजी निवास"], "Parking and cable car": ["पार्किङ र केबलकार", "पार्किंग और केबल कार"], "Marriage ceremony": ["विवाह समारोह", "विवाह समारोह"], "Open map": ["नक्सा हेर्नुहोस्", "नक्शा देखें"]});
 Object.assign(extra,{"5": ["५", "५"], "6": ["६", "६"], "7": ["७", "७"], "8": ["८", "८"], "9": ["९", "९"], "10": ["१०", "१०"]});
+Object.assign(extra,{"Monday, 4 Magh 2083": ["सोमबार, ४ माघ २०८३", "सोमवार, ४ माघ २०८३"], "Wednesday, 6 Magh 2083": ["बुधबार, ६ माघ २०८३", "बुधवार, ६ माघ २०८३"], "A heartfelt invitation": ["सप्रेम निमन्त्रणा", "सप्रेम निमंत्रण"]});
 const texts=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){const n=walker.currentNode,k=n.textContent.replace(/\s+/g," ").trim();if(extra[k]&&!n.parentElement.closest("[data-i18n],script"))texts.push([n,n.textContent,k])}
@@ -226,11 +282,11 @@ document.querySelectorAll("[data-i18n]").forEach(el=>{const v=translations[lang]
 texts.forEach(([n,en,k])=>{n.textContent=lang==="en"?en:" "+extra[k][i]+" "});
 document.getElementById("guestName").placeholder={en:"Full name",ne:"पूरा नाम",hi:"पूरा नाम"}[lang];
 document.title={en:"Abhishek & Mahima | Wedding Invitation",ne:"अभिषेक र महिमा | विवाह निमन्त्रणा",hi:"अभिषेक और महिमा | विवाह निमंत्रण"}[lang];
-if(guest)document.getElementById("guestGreeting").textContent={en:`Dear ${guest}, we would be delighted to have you with us.`,ne:`आदरणीय ${guest}, यहाँको उपस्थितिले हामीलाई अत्यन्त खुशी लाग्नेछ।`,hi:`प्रिय ${guest}, आपकी उपस्थिति से हमें बहुत खुशी होगी।`}[lang];
+if(guest)document.getElementById("salute").textContent={en:`Dear ${guest},`,ne:`आदरणीय ${guest} ज्यू,`,hi:`आदरणीय ${guest} जी,`}[lang];
 document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
-if(guest){document.getElementById("guestName").value=guest;setLanguage("en")}
+if(guest){document.getElementById("guestName").value=guest;setLanguage("ne")}
 function updateCountdown(){const target=new Date("2027-01-18T10:00:00+05:45").getTime();let diff=target-Date.now();if(diff<0)diff=0;const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById("days").textContent=d;document.getElementById("hours").textContent=String(h).padStart(2,"0");document.getElementById("minutes").textContent=String(m).padStart(2,"0");document.getElementById("seconds").textContent=String(s).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);
 Object.assign(translations.en,{askText:"Kindly confirm your attendance",askButton:"RSVP now",askFloat:"Please RSVP"});
@@ -262,6 +318,17 @@ if(RSVP_URL){
   Object.assign(translations.hi,{rsvpButton:"जवाब भेजें",rsvpHint:"आपका जवाब सीधे वर-वधू तक पहुँचेगा।"});
   setLanguage(document.documentElement.lang);
 }
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>document.querySelector(`[data-tab="${b.dataset.go}"]`).click()));
+Object.assign(translations.en,{navCover:"शुभ विवाह",navInvite:"Invitation",navFamily:"Family",navGuide:"Guest guide"});
+Object.assign(translations.ne,{navCover:"शुभ विवाह",navInvite:"निमन्त्रणा",navFamily:"दर्शनाभिलाषी",navGuide:"पाहुना जानकारी"});
+Object.assign(translations.hi,{navCover:"शुभ विवाह",navInvite:"निमंत्रण",navFamily:"परिवार",navGuide:"अतिथि जानकारी"});
+Object.assign(translations.en,{"navCover": "Home", "brand": "A&M", "mantra": "मंगलम् भगवान विष्णुः, मंगलम् गरुडध्वजः।\nमंगलम् पुण्डरीकाक्षः, मंगलाय तनो हरिः॥", "title": "Auspicious Wedding", "couple": "Abhishek Shah & Mahima Joshi", "janti": "Invitation to the Janti", "view": "View invitation", "ganesh": "॥ श्री गणेशाय नमः ॥", "cordial": "Cordial Invitation", "salute": "Dear Guest,", "body": "We cordially invite you to grace the auspicious wedding of our son Abhishek Shah (son of Dr. Mahesh Shah and Dr. Prema Shah, Tokha-6, Kathmandu) with Mahima Joshi, daughter of Mr. Bishnu Datta Joshi and Mrs. Parvati Bhatt Joshi of Gothalapani, Baitadi.", "host": "With regards", "parents": "Dr. Mahesh Shah & Dr. Prema Shah", "famBtn": "Our family", "attend": "Confirm attendance", "famTitle": "With best compliments", "hBless": "With the blessings of", "nBless": "Late Sitaram Shah & Late Devaki Shah", "hPar": "Father / Mother", "hUnc": "Uncle / Aunt", "nUnc": "Ganesh Shah & Kalyanee Shah", "hSis": "Sister", "nSis": "Dr. Divya Shah", "family": "And the entire Shah family", "more": "See the celebrations", "photo": "Photo"});
+Object.assign(translations.ne,{"navCover": "शुभ विवाह", "brand": "A&M", "mantra": "मंगलम् भगवान विष्णुः, मंगलम् गरुडध्वजः।\nमंगलम् पुण्डरीकाक्षः, मंगलाय तनो हरिः॥", "title": "शुभ-विवाह", "couple": "अभिषेक शाह र महिमा जोशी", "janti": "जन्तीको निमन्त्रणा", "view": "निमन्त्रणा हेर्नुहोस्", "ganesh": "॥ श्री गणेशाय नमः ॥", "cordial": "सादर निमन्त्रणा", "salute": "आदरणीय महानुभाव ज्यू,", "body": "टोखा-६, काठमाडौं निवासी हाम्रा आयुष्मान सुपुत्र अभिषेक शाह (सुपुत्र डा. महेश शाह तथा डा. प्रेमा शाह) को गोठालापानी, बैतडी निवासी श्रीमान विष्णु दत्त जोशी तथा श्रीमती पार्वती भट्ट जोशीकी आयुष्मती सुपुत्री महिमा जोशीका साथ सुसम्पन्न हुने शुभ-विवाहको सुखद उपलक्ष्यमा यहाँको गरिमामय उपस्थितिका लागि हार्दिक निमन्त्रणा गर्दछौँ।", "host": "प्रार्थी", "parents": "डा. महेश शाह तथा डा. प्रेमा शाह", "famBtn": "दर्शनाभिलाषी", "attend": "उपस्थिति जनाउनुहोस्", "famTitle": "दर्शनाभिलाषीः", "hBless": "आशीर्वाद", "nBless": "स्व. सीताराम शाह तथा स्व. देवकी शाह", "hPar": "बुबा / आमा", "hUnc": "काका / काकी", "nUnc": "श्री गणेश शाह / श्रीमती कल्याणी शाह", "hSis": "बहिनी", "nSis": "डा. दिव्या शाह", "family": "एवम् समस्त शाह परिवार ।", "more": "बाँकी दिन हेर्नुहोस्", "photo": "तस्बिर"});
+Object.assign(translations.hi,{"navCover": "शुभ विवाह", "brand": "A&M", "mantra": "मंगलम् भगवान विष्णुः, मंगलम् गरुडध्वजः।\nमंगलम् पुण्डरीकाक्षः, मंगलाय तनो हरिः॥", "title": "शुभ-विवाह", "couple": "अभिषेक शाह और महिमा जोशी", "janti": "बारात का निमंत्रण", "view": "निमंत्रण देखें", "ganesh": "॥ श्री गणेशाय नमः ॥", "cordial": "सादर निमंत्रण", "salute": "आदरणीय महानुभाव जी,", "body": "टोखा-६, काठमांडू निवासी हमारे आयुष्मान सुपुत्र अभिषेक शाह (सुपुत्र डॉ. महेश शाह एवं डॉ. प्रेमा शाह) के गोठालापानी, बैतडी निवासी श्री विष्णु दत्त जोशी एवं श्रीमती पार्वती भट्ट जोशी की आयुष्मती सुपुत्री महिमा जोशी के साथ होने वाले शुभ विवाह के अवसर पर आपकी गरिमामयी उपस्थिति सादर प्रार्थित है।", "host": "विनीत", "parents": "डॉ. महेश शाह एवं डॉ. प्रेमा शाह", "famBtn": "दर्शनाभिलाषी", "attend": "उपस्थिति बताएँ", "famTitle": "दर्शनाभिलाषी", "hBless": "आशीर्वाद", "nBless": "स्व. सीताराम शाह एवं स्व. देवकी शाह", "hPar": "पिता / माता", "hUnc": "चाचा / चाची", "nUnc": "श्री गणेश शाह / श्रीमती कल्याणी शाह", "hSis": "बहन", "nSis": "डॉ. दिव्या शाह", "family": "एवं समस्त शाह परिवार।", "more": "बाकी कार्यक्रम देखें", "photo": "तस्वीर"});
+Object.assign(translations.en,{"couple": "Abhishek & Mahima", "nUnc": "Ganesh Shah & Kalyanee Shah\nLate Gauri Shah & Nibha Shah", "hSis": "Elder sisters", "nSis": "Dr. Divya Shah\nLate Sony Shah", "hBro": "Brothers", "nBro": "Niraj Shah\nPankaj Shah\nKrishna Kumar Shah", "hNie": "Nieces", "nNie": "Yutika Shah\nMishka Shah"});
+Object.assign(translations.ne,{"couple": "अभिषेक र महिमा", "nUnc": "श्री गणेश शाह / श्रीमती कल्याणी शाह\nस्व. गौरी शाह / श्रीमती निभा शाह", "hSis": "दिदी", "nSis": "डा. दिव्या शाह\nस्व. सोनी शाह", "hBro": "दाजुभाइ", "nBro": "निरज शाह\nपंकज शाह\nकृष्ण कुमार शाह", "hNie": "भतिजी", "nNie": "युतिका शाह\nमिश्का शाह"});
+Object.assign(translations.hi,{"couple": "अभिषेक और महिमा", "nUnc": "श्री गणेश शाह / श्रीमती कल्याणी शाह\nस्व. गौरी शाह / श्रीमती निभा शाह", "hSis": "दीदी", "nSis": "डॉ. दिव्या शाह\nस्व. सोनी शाह", "hBro": "भाई", "nBro": "नीरज शाह\nपंकज शाह\nकृष्ण कुमार शाह", "hNie": "भतीजी", "nNie": "युतिका शाह\nमिश्का शाह"});
+setLanguage(document.documentElement.lang);
 const rsvpForm=document.getElementById("rsvpForm");
 const status=document.createElement("p");status.setAttribute("role","status");rsvpForm.after(status);
 rsvpForm.addEventListener("submit",async e=>{
