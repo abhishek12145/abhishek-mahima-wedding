@@ -125,6 +125,13 @@ main .tab-panel{--paper2:transparent;--maroon:#ffe9a3;--muted:#ffe9a3;--ink:#ffe
 .tab-panel input,.tab-panel select{color:#3c2020!important}
 .mantra,[data-i18n=body]{white-space:pre-line}.family .wide{grid-column:1/-1}
 .family p{white-space:pre-line}
+.invline{white-space:pre-line;margin:8px 0}.invname{font-size:clamp(21px,5.6vw,27px);font-weight:700;margin:8px 0}
+main #invitation.tab-panel{padding:16px 14px}
+#invitation .card{padding:0}#invitation p{margin:4px 0;line-height:1.6;font-size:15px}
+#invitation .title{font-size:clamp(28px,8vw,40px);margin:0}
+#invitation .mantra{margin:0}#invitation h3{margin:4px 0;font-size:16px}
+#invitation .rule{margin:0;font-size:16px}#invitation .invname{font-size:clamp(20px,5.4vw,25px);margin:2px 0}
+#invitation .gold{margin-top:10px;padding:7px 14px}#invitation .deco{width:56px}#invitation .spark{display:none}
 </style>
 </head>
 <body>
@@ -159,7 +166,9 @@ Mangalam Pundarikakshah, Mangalaya Tano Harih.</p>
 <p class="mantra" data-i18n="ganesh">॥ Shree Ganeshaya Namah ॥</p>
 <h2 class="title small" data-i18n="cordial">Cordial Invitation</h2>
 <h3 class="lead" id="salute" data-i18n="salute">Dear Guest,</h3><div class="rule">✿</div>
-<p class="lead" data-i18n="body">We cordially invite you to grace the auspicious wedding of our son Abhishek Shah (son of Dr. Mahesh Shah and Dr. Prema Shah, Tokha-6, Kathmandu) with Mahima Joshi, daughter of Mr. Bishnu Datta Joshi and Mrs. Parvati Bhatt Joshi of Gothalapani, Baitadi.</p><p class="lead" data-i18n="host">With regards</p><p class="lead"><strong data-i18n="parents">Dr. Mahesh Shah & Dr. Prema Shah</strong></p>
+<p class="lead invline" data-i18n="inv1">Son of Dr. Mahesh Shah and Dr. Prema Shah
+(Resident of Tokha-6, Kathmandu)</p><p class="lead invname" data-i18n="invGroom">Abhishek Shah</p><p class="lead invline" data-i18n="invWith">with</p><p class="lead invline" data-i18n="inv2">Daughter of Mr. Bishnu Datta Joshi and Mrs. Parvati Bhatt Joshi
+(Resident of Gothalapani, Baitadi)</p><p class="lead invname" data-i18n="invBride">Mahima Joshi</p><p class="lead invline" data-i18n="invEnd">We cordially invite you to grace their auspicious wedding with your presence.</p><p class="lead" data-i18n="host">With regards</p><p class="lead"><strong data-i18n="parents">Dr. Mahesh Shah & Dr. Prema Shah</strong></p>
 <button type="button" class="gold" data-go="family" data-i18n="famBtn">Our family</button>
 <button type="button" class="gold go-rsvp" data-i18n="attend">Confirm attendance</button>
 </div></section>
@@ -331,6 +340,9 @@ Object.assign(translations.hi,{"couple": "अभिषेक और महिम
 Object.assign(translations.en,{"hSis": "Elder sisters", "nSis": "Late Sony Shah\nDr. Divya Shah", "hBro": "Elder brothers / Sisters-in-law", "nBro": "Niraj Shah / Denise Hitch\nPankaj Shah / Pujan Rai\nKrishna Kumar Shah / Nidhi Shah", "hNie": "Nephews / Nieces", "nNie": "Panav Shah\nYutika Shah\nJade Shah\nMishka Shah"});
 Object.assign(translations.ne,{"hSis": "दिदी", "nSis": "स्व. सोनी शाह\nडा. दिव्या शाह", "hBro": "दाजु / भाउजु", "nBro": "निरज शाह / डेनिस हिच\nपंकज शाह / पूजन राई\nकृष्ण कुमार शाह / निधि शाह", "hNie": "भतिजा / भतिजी", "nNie": "पनव शाह\nयुतिका शाह\nजेड शाह\nमिश्का शाह"});
 Object.assign(translations.hi,{"hSis": "दीदी", "nSis": "स्व. सोनी शाह\nडॉ. दिव्या शाह", "hBro": "भैया / भाभी", "nBro": "नीरज शाह / डेनिस हिच\nपंकज शाह / पूजन राई\nकृष्ण कुमार शाह / निधि शाह", "hNie": "भतीजा / भतीजी", "nNie": "पनव शाह\nयुतिका शाह\nजेड शाह\nमिश्का शाह"});
+Object.assign(translations.en,{"inv1": "Son of Dr. Mahesh Shah and Dr. Prema Shah\n(Resident of Tokha-6, Kathmandu)", "invGroom": "Abhishek Shah", "invWith": "with", "inv2": "Daughter of Mr. Bishnu Datta Joshi and Mrs. Parvati Bhatt Joshi\n(Resident of Gothalapani, Baitadi)", "invBride": "Mahima Joshi", "invEnd": "We cordially invite you to grace their auspicious wedding with your presence."});
+Object.assign(translations.ne,{"inv1": "डा. महेश शाह तथा डा. प्रेमा शाहका सुपुत्र\n(टोखा-६, काठमाडौं निवासी)", "invGroom": "अभिषेक शाह", "invWith": "एवम्", "inv2": "श्रीमान विष्णु दत्त जोशी तथा श्रीमती पार्वती भट्ट जोशीकी सुपुत्री\n(गोठालापानी, बैतडी निवासी)", "invBride": "महिमा जोशी", "invEnd": "को शुभ-विवाहको सुखद उपलक्ष्यमा यहाँको गरिमामय उपस्थितिका लागि हार्दिक निमन्त्रणा गर्दछौँ।"});
+Object.assign(translations.hi,{"inv1": "डॉ. महेश शाह एवं डॉ. प्रेमा शाह के सुपुत्र\n(टोखा-६, काठमांडू निवासी)", "invGroom": "अभिषेक शाह", "invWith": "एवं", "inv2": "श्री विष्णु दत्त जोशी एवं श्रीमती पार्वती भट्ट जोशी की सुपुत्री\n(गोठालापानी, बैतडी निवासी)", "invBride": "महिमा जोशी", "invEnd": "के शुभ विवाह के अवसर पर आपकी गरिमामयी उपस्थिति सादर प्रार्थित है।"});
 setLanguage(document.documentElement.lang);
 const rsvpForm=document.getElementById("rsvpForm");
 const status=document.createElement("p");status.setAttribute("role","status");rsvpForm.after(status);
